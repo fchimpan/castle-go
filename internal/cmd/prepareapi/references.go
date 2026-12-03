@@ -9,19 +9,17 @@ import (
 
 // oapi-codegen resolves named components but cannot name these nested schema references.
 var schemaReferences = map[string]string{
-	"#/components/schemas/AggregationBase/properties/filters/allOf/0/oneOf/1":                      "AggregationLogicalFilter",
-	"#/components/schemas/AggregationBase/properties/filters/allOf/0/oneOf/1/properties/$or/items": "AggregationFilterOperand",
-	"#/components/schemas/BaseQuery/properties/filters":                                            "EventFilters",
-	"#/components/schemas/BaseQuery/properties/filters/oneOf/1":                                    "EventLogicalFilter",
-	"#/components/schemas/BaseQuery/properties/filters/oneOf/1/properties/$or/items":               "EventFilterOperand",
-	"#/components/schemas/ListItemCount/properties/filters":                                        "ListItemFilters",
-	"#/components/schemas/ListItemCount/properties/filters/oneOf/1":                                "ListItemLogicalFilter",
-	"#/components/schemas/ListItemCount/properties/filters/oneOf/1/properties/$or/items":           "ListItemFilterOperand",
-	"#/components/schemas/ListItemQueryWithSort/properties/filters/oneOf/0/items":                  "ListItemFilterCondition",
-	"#/components/schemas/ListQuery/properties/filters/oneOf/1":                                    "ListLogicalFilter",
-	"#/components/schemas/ListQuery/properties/filters/oneOf/1/properties/$or/items":               "ListFilterOperand",
-	"#/components/schemas/LoginResponse/allOf/0":                                                   "AssessmentResponse",
-	"#/paths/~1ips~1{value}/get/responses/200/content/application~1json/schema":                    "IPIntelligenceRecord",
+	"#/components/schemas/BaseQuery/properties/filters":                                  "EventFilters",
+	"#/components/schemas/BaseQuery/properties/filters/oneOf/1":                          "EventLogicalFilter",
+	"#/components/schemas/BaseQuery/properties/filters/oneOf/1/properties/$or/items":     "EventFilterOperand",
+	"#/components/schemas/ListItemCount/properties/filters":                              "ListItemFilters",
+	"#/components/schemas/ListItemCount/properties/filters/oneOf/1":                      "ListItemLogicalFilter",
+	"#/components/schemas/ListItemCount/properties/filters/oneOf/1/properties/$or/items": "ListItemFilterOperand",
+	"#/components/schemas/ListItemQueryWithSort/properties/filters/oneOf/0/items":        "ListItemFilterCondition",
+	"#/components/schemas/ListQuery/properties/filters/oneOf/1":                          "ListLogicalFilter",
+	"#/components/schemas/ListQuery/properties/filters/oneOf/1/properties/$or/items":     "ListFilterOperand",
+	"#/components/schemas/LoginResponse/allOf/0":                                         "AssessmentResponse",
+	"#/paths/~1ips~1{value}/get/responses/200/content/application~1json/schema":          "IPIntelligenceRecord",
 }
 
 func hoistSchemas(doc, schemas map[string]any) error {

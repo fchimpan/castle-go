@@ -61,54 +61,6 @@ func (e AgentIdentifiedBy) Valid() bool {
 	}
 }
 
-// Defines values for AggregationRequestWithValueAggregationType.
-const (
-	AggregationRequestWithValueAggregationTypeAvg       AggregationRequestWithValueAggregationType = "$avg"
-	AggregationRequestWithValueAggregationTypeCountUniq AggregationRequestWithValueAggregationType = "$count_uniq"
-	AggregationRequestWithValueAggregationTypeFirst     AggregationRequestWithValueAggregationType = "$first"
-	AggregationRequestWithValueAggregationTypeLast      AggregationRequestWithValueAggregationType = "$last"
-	AggregationRequestWithValueAggregationTypeMax       AggregationRequestWithValueAggregationType = "$max"
-	AggregationRequestWithValueAggregationTypeMin       AggregationRequestWithValueAggregationType = "$min"
-	AggregationRequestWithValueAggregationTypeSum       AggregationRequestWithValueAggregationType = "$sum"
-)
-
-// Valid indicates whether the value is a known member of the AggregationRequestWithValueAggregationType enum.
-func (e AggregationRequestWithValueAggregationType) Valid() bool {
-	switch e {
-	case AggregationRequestWithValueAggregationTypeAvg:
-		return true
-	case AggregationRequestWithValueAggregationTypeCountUniq:
-		return true
-	case AggregationRequestWithValueAggregationTypeFirst:
-		return true
-	case AggregationRequestWithValueAggregationTypeLast:
-		return true
-	case AggregationRequestWithValueAggregationTypeMax:
-		return true
-	case AggregationRequestWithValueAggregationTypeMin:
-		return true
-	case AggregationRequestWithValueAggregationTypeSum:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AggregationRequestWithoutValueAggregationType.
-const (
-	AggregationRequestWithoutValueAggregationTypeCount AggregationRequestWithoutValueAggregationType = "$count"
-)
-
-// Valid indicates whether the value is a known member of the AggregationRequestWithoutValueAggregationType enum.
-func (e AggregationRequestWithoutValueAggregationType) Valid() bool {
-	switch e {
-	case AggregationRequestWithoutValueAggregationTypeCount:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ArrayMatchQueryFilterOp.
 const (
 	ArrayMatchQueryFilterOpArrayMatchAll  ArrayMatchQueryFilterOp = "$array_match_all"
@@ -1012,99 +964,18 @@ func (e DateHistogramBucketType) Valid() bool {
 	}
 }
 
-// Defines values for EventSignals.
+// Defines values for EventSignalsTriggered.
 const (
-	AbuseIp                     EventSignals = "abuse_ip"
-	BotBehavior                 EventSignals = "bot_behavior"
-	CredentialStuffing          EventSignals = "credential_stuffing"
-	DisposableEmailDomain       EventSignals = "disposable_email_domain"
-	FraudulentEmailDomain       EventSignals = "fraudulent_email_domain"
-	GeneratedEmail              EventSignals = "generated_email"
-	HeadlessBrowser             EventSignals = "headless_browser"
-	HighActivityAccount         EventSignals = "high_activity_account"
-	HighActivityDevice          EventSignals = "high_activity_device"
-	HighActivityDeviceSignature EventSignals = "high_activity_device_signature"
-	HighActivityIp              EventSignals = "high_activity_ip"
-	HttpClientLibrary           EventSignals = "http_client_library"
-	ImpossibleTravel            EventSignals = "impossible_travel"
-	InvalidDeviceData           EventSignals = "invalid_device_data"
-	InvalidEmail                EventSignals = "invalid_email"
-	MissingDeviceData           EventSignals = "missing_device_data"
-	MissingHeaders              EventSignals = "missing_headers"
-	MultipleAccountsPerDevice   EventSignals = "multiple_accounts_per_device"
-	MultipleAliasesPerEmail     EventSignals = "multiple_aliases_per_email"
-	NewCountry                  EventSignals = "new_country"
-	NewDevice                   EventSignals = "new_device"
-	NewDeviceType               EventSignals = "new_device_type"
-	NewIsp                      EventSignals = "new_isp"
-	NewLanguage                 EventSignals = "new_language"
-	NewOs                       EventSignals = "new_os"
-	NoInteractions              EventSignals = "no_interactions"
-	ResidentialProxyAccess      EventSignals = "residential_proxy_access"
-	SpoofedDevice               EventSignals = "spoofed_device"
-	WebCrawler                  EventSignals = "web_crawler"
+	N0 EventSignalsTriggered = 0
+	N1 EventSignalsTriggered = 1
 )
 
-// Valid indicates whether the value is a known member of the EventSignals enum.
-func (e EventSignals) Valid() bool {
+// Valid indicates whether the value is a known member of the EventSignalsTriggered enum.
+func (e EventSignalsTriggered) Valid() bool {
 	switch e {
-	case AbuseIp:
+	case N0:
 		return true
-	case BotBehavior:
-		return true
-	case CredentialStuffing:
-		return true
-	case DisposableEmailDomain:
-		return true
-	case FraudulentEmailDomain:
-		return true
-	case GeneratedEmail:
-		return true
-	case HeadlessBrowser:
-		return true
-	case HighActivityAccount:
-		return true
-	case HighActivityDevice:
-		return true
-	case HighActivityDeviceSignature:
-		return true
-	case HighActivityIp:
-		return true
-	case HttpClientLibrary:
-		return true
-	case ImpossibleTravel:
-		return true
-	case InvalidDeviceData:
-		return true
-	case InvalidEmail:
-		return true
-	case MissingDeviceData:
-		return true
-	case MissingHeaders:
-		return true
-	case MultipleAccountsPerDevice:
-		return true
-	case MultipleAliasesPerEmail:
-		return true
-	case NewCountry:
-		return true
-	case NewDevice:
-		return true
-	case NewDeviceType:
-		return true
-	case NewIsp:
-		return true
-	case NewLanguage:
-		return true
-	case NewOs:
-		return true
-	case NoInteractions:
-		return true
-	case ResidentialProxyAccess:
-		return true
-	case SpoofedDevice:
-		return true
-	case WebCrawler:
+	case N1:
 		return true
 	default:
 		return false
@@ -3300,193 +3171,6 @@ type AgentCategory string
 // AgentIdentifiedBy defines model for Agent.IdentifiedBy.
 type AgentIdentifiedBy string
 
-// AggregationBase Aggregation
-type AggregationBase struct {
-	// Description Description of the aggregation
-	//
-	// Example: Maximum Account TakeOver score seen per IP in the last day.
-	Description nullable.Nullable[string] `json:"description,omitempty"`
-
-	// Filters Event filters to define when aggregation should be triggered. Accepts a list of filters or a filter tree.
-	Filters *AggregationBase_Filters `json:"filters,omitempty"`
-	GroupBy nullable.Nullable[struct {
-		// Fields The fields names to group by
-		Fields *[]struct {
-			// Field Example: ip.address
-			Field string `json:"field"`
-		} `json:"fields,omitempty"`
-	}] `json:"group_by,omitempty"`
-
-	// Interval Time interval in seconds over which aggregation should be observed. Maximum is 180 days.
-	//
-	// Example: 86400
-	Interval *int `json:"interval,omitempty"`
-
-	// Name Human-readable name of the aggregation
-	//
-	// Example: Critical Events per IP in 1h
-	Name *string `json:"name,omitempty"`
-
-	// Value Field name where to get the value from for the aggregation
-	Value *struct {
-		// Field Field name
-		//
-		// Example: scores.account_takeover.score
-		Field string `json:"field"`
-	} `json:"value,omitempty"`
-}
-
-// AggregationBaseFilters0 defines model for AggregationBase.Filters.0.
-type AggregationBaseFilters0 = []AggregationBase_Filters_0_Item
-
-// AggregationBase_Filters_0_Item defines model for AggregationBase.Filters.0.Item.
-type AggregationBase_Filters_0_Item struct {
-	union json.RawMessage
-}
-
-// AggregationBase_Filters Event filters to define when aggregation should be triggered. Accepts a list of filters or a filter tree.
-type AggregationBase_Filters struct {
-	union json.RawMessage
-}
-
-// AggregationFilterOperand defines model for AggregationFilterOperand.
-type AggregationFilterOperand struct {
-	union json.RawMessage
-}
-
-// AggregationLogicalFilter An aggregation filter tree node. Set exactly one of `$and` or `$or`. Each child is a leaf filter or another node.
-// Trees are limited to 10 levels and 200 nodes, and the `$or` filter operator is not allowed inside a tree.
-//
-// Example: {"$and":[{"field":"type","op":"$eq","value":"$login"},{"$or":[{"field":"scores.account_takeover.score","op":"$range","value":{"gt":0.9}},{"field":"scores.bot.score","op":"$range","value":{"gt":0.9}}]}]}
-type AggregationLogicalFilter struct {
-	And *[]AggregationFilterOperand         `json:"$and,omitempty"`
-	Or  *[]AggregationLogicalFilter_Or_Item `json:"$or,omitempty"`
-}
-
-// AggregationLogicalFilter_Or_Item defines model for AggregationLogicalFilter.$or.Item.
-type AggregationLogicalFilter_Or_Item struct {
-	union json.RawMessage
-}
-
-// AggregationRequest defines model for AggregationRequest.
-type AggregationRequest struct {
-	union json.RawMessage
-}
-
-// AggregationRequestWithValue defines model for AggregationRequestWithValue.
-type AggregationRequestWithValue struct {
-	AggregationType AggregationRequestWithValueAggregationType `json:"aggregation_type"`
-
-	// Description Description of the aggregation
-	//
-	// Example: Maximum Account TakeOver score seen per IP in the last day.
-	Description nullable.Nullable[string] `json:"description,omitempty"`
-
-	// Filters Event filters to define when aggregation should be triggered. Accepts a list of filters or a filter tree.
-	Filters *AggregationRequestWithValue_Filters `json:"filters,omitempty"`
-	GroupBy nullable.Nullable[struct {
-		// Fields The fields names to group by
-		Fields *[]struct {
-			// Field Example: ip.address
-			Field string `json:"field"`
-		} `json:"fields,omitempty"`
-	}] `json:"group_by,omitempty"`
-
-	// Interval Time interval in seconds over which aggregation should be observed. Maximum is 180 days.
-	//
-	// Example: 86400
-	Interval int `json:"interval"`
-
-	// Metadata Metadata is useful for providing additional, structured information on an object.
-	Metadata *Metadata `json:"metadata,omitempty"`
-
-	// Name Human-readable name of the aggregation
-	//
-	// Example: Critical Events per IP in 1h
-	Name string `json:"name"`
-
-	// Value Field name where to get the value from for the aggregation
-	Value struct {
-		// Field Field name
-		//
-		// Example: scores.account_takeover.score
-		Field string `json:"field"`
-	} `json:"value"`
-}
-
-// AggregationRequestWithValueAggregationType defines model for AggregationRequestWithValue.AggregationType.
-type AggregationRequestWithValueAggregationType string
-
-// AggregationRequestWithValueFilters0 defines model for AggregationRequestWithValue.Filters.0.
-type AggregationRequestWithValueFilters0 = []AggregationRequestWithValue_Filters_0_Item
-
-// AggregationRequestWithValue_Filters_0_Item defines model for AggregationRequestWithValue.Filters.0.Item.
-type AggregationRequestWithValue_Filters_0_Item struct {
-	union json.RawMessage
-}
-
-// AggregationRequestWithValue_Filters Event filters to define when aggregation should be triggered. Accepts a list of filters or a filter tree.
-type AggregationRequestWithValue_Filters struct {
-	union json.RawMessage
-}
-
-// AggregationRequestWithoutValue defines model for AggregationRequestWithoutValue.
-type AggregationRequestWithoutValue struct {
-	AggregationType AggregationRequestWithoutValueAggregationType `json:"aggregation_type"`
-
-	// Description Description of the aggregation
-	//
-	// Example: Maximum Account TakeOver score seen per IP in the last day.
-	Description nullable.Nullable[string] `json:"description,omitempty"`
-
-	// Filters Event filters to define when aggregation should be triggered. Accepts a list of filters or a filter tree.
-	Filters *AggregationRequestWithoutValue_Filters `json:"filters,omitempty"`
-	GroupBy nullable.Nullable[struct {
-		// Fields The fields names to group by
-		Fields *[]struct {
-			// Field Example: ip.address
-			Field string `json:"field"`
-		} `json:"fields,omitempty"`
-	}] `json:"group_by,omitempty"`
-
-	// Interval Time interval in seconds over which aggregation should be observed. Maximum is 180 days.
-	//
-	// Example: 86400
-	Interval int `json:"interval"`
-
-	// Metadata Metadata is useful for providing additional, structured information on an object.
-	Metadata *Metadata `json:"metadata,omitempty"`
-
-	// Name Human-readable name of the aggregation
-	//
-	// Example: Critical Events per IP in 1h
-	Name string `json:"name"`
-
-	// Value Field name where to get the value from for the aggregation
-	Value *struct {
-		// Field Field name
-		//
-		// Example: scores.account_takeover.score
-		Field string `json:"field"`
-	} `json:"value,omitempty"`
-}
-
-// AggregationRequestWithoutValueAggregationType defines model for AggregationRequestWithoutValue.AggregationType.
-type AggregationRequestWithoutValueAggregationType string
-
-// AggregationRequestWithoutValueFilters0 defines model for AggregationRequestWithoutValue.Filters.0.
-type AggregationRequestWithoutValueFilters0 = []AggregationRequestWithoutValue_Filters_0_Item
-
-// AggregationRequestWithoutValue_Filters_0_Item defines model for AggregationRequestWithoutValue.Filters.0.Item.
-type AggregationRequestWithoutValue_Filters_0_Item struct {
-	union json.RawMessage
-}
-
-// AggregationRequestWithoutValue_Filters Event filters to define when aggregation should be triggered. Accepts a list of filters or a filter tree.
-type AggregationRequestWithoutValue_Filters struct {
-	union json.RawMessage
-}
-
 // ArrayMatchQueryFilter Matches against elements of an array field whose items are tuples with named
 // subfields (e.g. `ip.tunnels` with subfields like `operator`, `last_seen_at`).
 //
@@ -3937,7 +3621,7 @@ type ChallengeFilterRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](https://docs.castle.io/docs/quickstart)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -4249,7 +3933,7 @@ type ChallengeRiskRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](/v1/getting-started)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -4415,7 +4099,7 @@ type ChangesetEntry struct {
 
 // Column defines model for Column.
 type Column struct {
-	// Field Field name. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Field Field name. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	Field string `json:"field"`
 
 	// Func Aggregation function to be applied on the field
@@ -4442,7 +4126,7 @@ type Context struct {
 	// Headers The Headers object of the originating request.
 	// For best results, it's recommended to forward all headers from the originating request. At minimum, the following headers should be forwarded: `Host`, `User-Agent`, `Accept`, `Accept-Encoding`, `Accept-Language`.
 	//
-	// For [AI agent identification](https://docs.castle.io/docs/ai-agent-identification), also forward `Signature-Input`, `Signature` and `Signature-Agent`, and the originally requested `Host`.
+	// For [AI agent identification](https://castle.io/docs/ai-agent-identification), also forward `Signature-Input`, `Signature` and `Signature-Agent`, and the originally requested `Host`.
 	//
 	//
 	// Example: [["User-Agent","Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/605.1.15"],["Accept-Encoding","gzip, deflate, br"],["Accept-Language","en-us"],["Accept","text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"],["Connection","close"],["Host","castle.io"]]
@@ -4568,7 +4252,7 @@ type CustomFilterRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](https://docs.castle.io/docs/quickstart)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -4877,7 +4561,7 @@ type CustomRiskRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](/v1/getting-started)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -5082,28 +4766,35 @@ type Event struct {
 	// Properties User defined properties
 	Properties Properties `json:"properties"`
 
-	// Risk Example: 0.396
+	// Risk Deprecated. Use `scores.account_abuse.score`, which has the same value.
+	//
+	// Example: 0.396
 	Risk   nullable.Nullable[float32] `json:"risk"`
 	Scores *struct {
-		AccountSharing  *Score `json:"account_sharing,omitempty"`
+		AccountAbuse    *Score `json:"account_abuse,omitempty"`
 		AccountTakeover *Score `json:"account_takeover,omitempty"`
 		Bot             *Score `json:"bot,omitempty"`
-		MultiAccounting *Score `json:"multi_accounting,omitempty"`
-		SpoofedDevice   *Score `json:"spoofed_device,omitempty"`
-		SpoofedLocation *Score `json:"spoofed_location,omitempty"`
-		Unified         *Score `json:"unified,omitempty"`
 	} `json:"scores,omitempty"`
 	Screen *struct {
 		// Name The name of the current screen
 		Name string `json:"name"`
 	} `json:"screen,omitempty"`
 
-	// Signals Example: ["bot_behavior","multiple_accounts_per_device"]
-	Signals []EventSignals `json:"signals"`
+	// Signals One entry for each Castle signal. `triggered` is 1 when the event triggered the signal, and 0 when it did not. To filter on one signal, use the field `signals.<name>.triggered`. `signals` is not a field name for filters or columns. For the list of triggered signals, use `triggered_signals`.
+	//
+	// Example: {"bot_behavior":{"triggered":1},"new_device":{"triggered":0}}
+	Signals map[string]struct {
+		Triggered *EventSignalsTriggered `json:"triggered,omitempty"`
+	} `json:"signals"`
 
 	// Status Example: $succeeded
 	Status      string       `json:"status"`
 	Transaction *Transaction `json:"transaction,omitempty"`
+
+	// TriggeredSignals The signals that the event triggered: the names of the Castle signals and the IDs of your custom signals. Use this field in filters and in columns. `GET /v1/events/schema` lists the values.
+	//
+	// Example: ["bot_behavior","multiple_accounts_per_device"]
+	TriggeredSignals *[]string `json:"triggered_signals,omitempty"`
 
 	// Type Example: $login
 	Type string `json:"type"`
@@ -5146,8 +4837,8 @@ type Event_Changeset_AdditionalProperties struct {
 	union json.RawMessage
 }
 
-// EventSignals defines model for Event.Signals.
-type EventSignals string
+// EventSignalsTriggered defines model for Event.Signals.Triggered.
+type EventSignalsTriggered int
 
 // EventFilterOperand defines model for EventFilterOperand.
 type EventFilterOperand struct {
@@ -5225,7 +4916,7 @@ type Events struct {
 
 // ExistsHavingQueryFilter defines model for ExistsHavingQueryFilter.
 type ExistsHavingQueryFilter struct {
-	// Field Field name. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Field Field name. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	Field string `json:"field"`
 
 	// Func Aggregation function to be applied on the field
@@ -5248,7 +4939,7 @@ type ExistsHavingQueryFilterOp string
 
 // ExistsQueryFilter defines model for ExistsQueryFilter.
 type ExistsQueryFilter struct {
-	// Field Field name. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Field Field name. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	//
 	// Example: name
 	Field string `json:"field"`
@@ -5621,7 +5312,7 @@ type FilterRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](https://docs.castle.io/docs/quickstart)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -5659,15 +5350,6 @@ type FilterRequest struct {
 	} `json:"user,omitempty"`
 }
 
-// FormulaRequest defines model for FormulaRequest.
-type FormulaRequest struct {
-	// Name Formula name
-	Name string `json:"name"`
-
-	// Value Formula to calculate value
-	Value string `json:"value"`
-}
-
 // Func Aggregation function to be applied on the field
 //
 // Example: $sum
@@ -5689,7 +5371,7 @@ type GeoDistanceFilterUnits string
 
 // GeoHavingQueryFilter defines model for GeoHavingQueryFilter.
 type GeoHavingQueryFilter struct {
-	// Field Field name. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Field Field name. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	Field string `json:"field"`
 
 	// Func Aggregation function to be applied on the field
@@ -5738,30 +5420,22 @@ type GeoQueryFilter_Value struct {
 
 // GroupBy defines model for GroupBy.
 type GroupBy struct {
-	// Fields the field names to group by. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Fields the field names to group by. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	Fields []GroupingField `json:"fields"`
 
-	// Filters The filters to apply to the grouping level. This let's you have separate filters on the grouping level compared to the top-level query. For example, you can query events in the last 24 hours with risk score > 90, group by user id and then compute aggregate columns with a 30-day time-range.
+	// Filters The filters of the grouping level. They are separate from the filters of the top-level query. For example, you can query the events of the last 24 hours with a score above 0.9, group them by user ID, and then calculate the aggregate columns over 30 days.
 	Filters *EventFilters `json:"filters,omitempty"`
 }
 
 // GroupQuery defines model for GroupQuery.
 type GroupQuery struct {
-	// Aggregations EXPERIMENTAL! Array of aggregations to include in the response.
-	// For each aggregation, you can reference its name in the `columns`, `sort`, and `having` fields.
-	Aggregations *[]AggregationRequest `json:"aggregations,omitempty"`
-
-	// Columns Array of columns to return. Each column references a field and an aggregation function. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Columns Array of columns to return. Each column references a field and an aggregation function. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	Columns []Column `json:"columns"`
 
 	// Filters Either a list of filters or a filter tree (`{ "$and" | "$or": [...] }`). A tree can nest `$and` and `$or`
 	// groups, for example `(A OR B) AND (C OR D)`, which the list form cannot express.
 	Filters EventFilters `json:"filters"`
-
-	// Formulas EXPERIMENTAL! Array of formulas to include in the response.
-	// For each formula, you can reference its name in the `columns`, `sort`, and `having` fields.
-	Formulas *[]FormulaRequest `json:"formulas,omitempty"`
-	GroupBy  GroupBy           `json:"group_by"`
+	GroupBy GroupBy      `json:"group_by"`
 
 	// Having field should contain the "name" value from your columns
 	Having *[]GroupQuery_Having_Item `json:"having,omitempty"`
@@ -5791,21 +5465,13 @@ type GroupQueryQueryType string
 
 // GroupQueryParams defines model for GroupQueryParams.
 type GroupQueryParams struct {
-	// Aggregations EXPERIMENTAL! Array of aggregations to include in the response.
-	// For each aggregation, you can reference its name in the `columns`, `sort`, and `having` fields.
-	Aggregations *[]AggregationRequest `json:"aggregations,omitempty"`
-
-	// Columns Array of columns to return. Each column references a field and an aggregation function. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Columns Array of columns to return. Each column references a field and an aggregation function. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	Columns []Column `json:"columns"`
 
 	// Filters Either a list of filters or a filter tree (`{ "$and" | "$or": [...] }`). A tree can nest `$and` and `$or`
 	// groups, for example `(A OR B) AND (C OR D)`, which the list form cannot express.
 	Filters EventFilters `json:"filters"`
-
-	// Formulas EXPERIMENTAL! Array of formulas to include in the response.
-	// For each formula, you can reference its name in the `columns`, `sort`, and `having` fields.
-	Formulas *[]FormulaRequest `json:"formulas,omitempty"`
-	GroupBy  GroupBy           `json:"group_by"`
+	GroupBy GroupBy      `json:"group_by"`
 
 	// Having field should contain the "name" value from your columns
 	Having *[]GroupQueryParams_Having_Item `json:"having,omitempty"`
@@ -5834,7 +5500,7 @@ type GroupQueryParamsQueryType string
 
 // GroupingField defines model for GroupingField.
 type GroupingField struct {
-	// Field Field name. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Field Field name. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	Field string `json:"field"`
 
 	// Transform Describes how to transform the column value. The transformation is applied before the `func` aggregation function.
@@ -5843,7 +5509,7 @@ type GroupingField struct {
 
 // HavingQueryFilter defines model for HavingQueryFilter.
 type HavingQueryFilter struct {
-	// Field Field name. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Field Field name. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	Field string `json:"field"`
 
 	// Func Aggregation function to be applied on the field
@@ -5892,7 +5558,7 @@ type HavingQueryFilter_Value_3_Item struct {
 
 // HavingQueryFilterValue4 Example: {"reference":"user_email"}
 type HavingQueryFilterValue4 struct {
-	// Reference A field to compare a value against. Consult the [Events Schema API](/#operation/getEventSchema) for the list of referenceable fields.
+	// Reference A field to compare a value against. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of referenceable fields.
 	Reference string `json:"reference"`
 }
 
@@ -6666,7 +6332,7 @@ type LoginFilterRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](https://docs.castle.io/docs/quickstart)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -6975,7 +6641,7 @@ type LoginRiskRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](/v1/getting-started)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -7269,7 +6935,7 @@ type LogoutRiskRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](/v1/getting-started)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -7329,27 +6995,6 @@ type Merchant struct {
 	//
 	// Example: United Airlines
 	Name *string `json:"name,omitempty"`
-}
-
-// Metadata Metadata is useful for providing additional, structured information on an object.
-type Metadata struct {
-	Whodunnit            *string                                  `json:"whodunnit,omitempty"`
-	WhodunnitType        *AuthorType                              `json:"whodunnit_type,omitempty"`
-	AdditionalProperties map[string]Metadata_AdditionalProperties `json:"-"`
-}
-
-// Metadata0 defines model for Metadata.0.
-type Metadata0 = string
-
-// Metadata1 defines model for Metadata.1.
-type Metadata1 = float32
-
-// Metadata2 defines model for Metadata.2.
-type Metadata2 = bool
-
-// Metadata_AdditionalProperties defines model for Metadata.AdditionalProperties.
-type Metadata_AdditionalProperties struct {
-	union json.RawMessage
 }
 
 // Op Example: $eq
@@ -7427,7 +7072,7 @@ type PasswordResetFilterRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](https://docs.castle.io/docs/quickstart)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -7841,7 +7486,7 @@ type ProfileResetRiskRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](/v1/getting-started)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -8145,7 +7790,7 @@ type ProfileUpdateRiskRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](/v1/getting-started)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -8253,22 +7898,14 @@ type Properties_AdditionalProperties struct {
 
 // Query defines model for Query.
 type Query struct {
-	// Aggregations EXPERIMENTAL! Array of aggregations to include in the response.
-	// For each aggregation, you can reference its name in the `columns`, `sort`, and `having` fields.
-	Aggregations *[]AggregationRequest `json:"aggregations,omitempty"`
-
-	// Columns Field names to return. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Columns Field names to return. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	// When set, only these fields are returned. When omitted, all fields are returned.
 	Columns *[]string `json:"columns,omitempty"`
 
 	// Filters Either a list of filters or a filter tree (`{ "$and" | "$or": [...] }`). A tree can nest `$and` and `$or`
 	// groups, for example `(A OR B) AND (C OR D)`, which the list form cannot express.
 	Filters EventFilters `json:"filters"`
-
-	// Formulas EXPERIMENTAL! Array of formulas to include in the response.
-	// For each formula, you can reference its name in the `columns`, `sort`, and `having` fields.
-	Formulas *[]FormulaRequest `json:"formulas,omitempty"`
-	Page     *int              `json:"page,omitempty"`
+	Page    *int         `json:"page,omitempty"`
 
 	// QueryType The type of query to perform.
 	//
@@ -8288,7 +7925,7 @@ type QueryQueryType string
 
 // QueryFilter defines model for QueryFilter.
 type QueryFilter struct {
-	// Field Field name. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Field Field name. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	Field string `json:"field"`
 
 	// Op Example: $eq
@@ -8326,7 +7963,7 @@ type QueryFilter_Value_3_Item struct {
 
 // QueryFilterValue4 Example: {"reference":"user_email"}
 type QueryFilterValue4 struct {
-	// Reference A field to compare a value against. Consult the [Events Schema API](/#operation/getEventSchema) for the list of referenceable fields.
+	// Reference A field to compare a value against. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of referenceable fields.
 	Reference string `json:"reference"`
 }
 
@@ -8337,22 +7974,14 @@ type QueryFilter_Value struct {
 
 // QueryParams defines model for QueryParams.
 type QueryParams struct {
-	// Aggregations EXPERIMENTAL! Array of aggregations to include in the response.
-	// For each aggregation, you can reference its name in the `columns`, `sort`, and `having` fields.
-	Aggregations *[]AggregationRequest `json:"aggregations,omitempty"`
-
-	// Columns Field names to return. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Columns Field names to return. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	// When set, only these fields are returned. When omitted, all fields are returned.
 	Columns *[]string `json:"columns,omitempty"`
 
 	// Filters Either a list of filters or a filter tree (`{ "$and" | "$or": [...] }`). A tree can nest `$and` and `$or`
 	// groups, for example `(A OR B) AND (C OR D)`, which the list form cannot express.
 	Filters EventFilters `json:"filters"`
-
-	// Formulas EXPERIMENTAL! Array of formulas to include in the response.
-	// For each formula, you can reference its name in the `columns`, `sort`, and `having` fields.
-	Formulas *[]FormulaRequest `json:"formulas,omitempty"`
-	Page     *int              `json:"page,omitempty"`
+	Page    *int         `json:"page,omitempty"`
 
 	// QueryType The type of query to perform.
 	//
@@ -8396,7 +8025,7 @@ type RangeBucketType string
 
 // RangeHavingQueryFilter defines model for RangeHavingQueryFilter.
 type RangeHavingQueryFilter struct {
-	// Field Field name. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Field Field name. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	Field string `json:"field"`
 
 	// Func Aggregation function to be applied on the field
@@ -8471,7 +8100,7 @@ type RangeHavingQueryFilter_Value_Lteq struct {
 
 // RangeQueryFilter defines model for RangeQueryFilter.
 type RangeQueryFilter struct {
-	// Field Field name. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Field Field name. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	//
 	// Example: name
 	Field string `json:"field"`
@@ -8590,7 +8219,7 @@ type RegistrationFilterRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](https://docs.castle.io/docs/quickstart)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -8899,7 +8528,7 @@ type RegistrationRiskRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](/v1/getting-started)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -8935,13 +8564,13 @@ type RegistrationRiskRequestStatus string
 // RegistrationRiskRequestType Castle supported events available for this endpoint
 type RegistrationRiskRequestType string
 
-// RelativeRangeQueryFilter It allows querying data for relative time, eq. events within the last 1 hour.
+// RelativeRangeQueryFilter Compares a timestamp field with the time of the event (`created_at`). The bounds are in seconds before the event. The example matches events of users who registered less than 1 hour before the event. This filter does not select the events of the last N seconds. For that, use a `$range` filter on `created_at`.
 //
-// Example: {"field":"created_at","op":"$relative_range","value":{"gt":3600}}
+// Example: {"field":"user.registered_at","op":"$relative_range","value":{"gt":3600}}
 type RelativeRangeQueryFilter struct {
-	// Field Field name. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Field Field name. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	//
-	// Example: name
+	// Example: user.registered_at
 	Field string `json:"field"`
 
 	// Op Example: $relative_range
@@ -9010,7 +8639,7 @@ type RiskRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](/v1/getting-started)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -9038,7 +8667,9 @@ type RiskRequest struct {
 
 // Score defines model for Score.
 type Score struct {
-	// Score Example: 0.396
+	// Score Risk score from 0.0 to 1.0. A higher value means a higher risk. The dashboard shows the same score as 0 to 100. The value is null when Castle did not calculate the score.
+	//
+	// Example: 0.396
 	Score nullable.Nullable[float32] `json:"score"`
 }
 
@@ -9212,7 +8843,7 @@ type TransactionFilterRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](https://docs.castle.io/docs/quickstart)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -9520,7 +9151,7 @@ type TransactionRiskRequest struct {
 	// Properties User defined properties associated with this device
 	Properties *map[string]Properties `json:"properties,omitempty"`
 
-	// RequestToken Token generated from a client. Check out our [quick start guide](/v1/getting-started)
+	// RequestToken Token generated from a client. Check out our [integration guide](https://castle.io/docs/integration-guide)
 	// to generate a `request_token`.
 	//
 	// **Note:** This field can be skipped by setting `skip_request_token_validation` to `true`.
@@ -9579,7 +9210,7 @@ type UnarchiveListItemRequest struct {
 
 // UnnamedColumn defines model for UnnamedColumn.
 type UnnamedColumn struct {
-	// Field Field name. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Field Field name. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	Field string `json:"field"`
 
 	// Func Aggregation function to be applied on the field
@@ -9596,7 +9227,7 @@ type UnnamedColumn struct {
 
 // UnnamedColumnWithOrder defines model for UnnamedColumnWithOrder.
 type UnnamedColumnWithOrder struct {
-	// Field Field name. Consult the [Events Schema API](/#operation/getEventSchema) for the list of available fields.
+	// Field Field name. Consult the [Events Schema API](https://castle.io/docs/api-reference/geteventschema) for the list of available fields.
 	Field string `json:"field"`
 
 	// Func Aggregation function to be applied on the field
@@ -9860,1202 +9491,6 @@ func (a Changeset) MarshalJSON() ([]byte, error) {
 		}
 	}
 	return json.Marshal(object)
-}
-
-// Getter for additional properties for Metadata. Returns the specified
-// element and whether it was found
-func (a Metadata) Get(fieldName string) (value Metadata_AdditionalProperties, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for Metadata
-func (a *Metadata) Set(fieldName string, value Metadata_AdditionalProperties) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]Metadata_AdditionalProperties)
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for Metadata to handle AdditionalProperties
-func (a *Metadata) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["whodunnit"]; found {
-		err = json.Unmarshal(raw, &a.Whodunnit)
-		if err != nil {
-			return fmt.Errorf("error reading 'whodunnit': %w", err)
-		}
-		delete(object, "whodunnit")
-	}
-
-	if raw, found := object["whodunnit_type"]; found {
-		err = json.Unmarshal(raw, &a.WhodunnitType)
-		if err != nil {
-			return fmt.Errorf("error reading 'whodunnit_type': %w", err)
-		}
-		delete(object, "whodunnit_type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]Metadata_AdditionalProperties)
-		for fieldName, fieldBuf := range object {
-			var fieldVal Metadata_AdditionalProperties
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for Metadata to handle AdditionalProperties
-func (a Metadata) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	if a.Whodunnit != nil {
-		object["whodunnit"], err = json.Marshal(a.Whodunnit)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'whodunnit': %w", err)
-		}
-	}
-
-	if a.WhodunnitType != nil {
-		object["whodunnit_type"], err = json.Marshal(a.WhodunnitType)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'whodunnit_type': %w", err)
-		}
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// AsQueryFilter returns the union data inside the AggregationBase_Filters_0_Item as a QueryFilter
-func (t AggregationBase_Filters_0_Item) AsQueryFilter() (QueryFilter, error) {
-	var body QueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromQueryFilter overwrites any union data inside the AggregationBase_Filters_0_Item as the provided QueryFilter
-func (t *AggregationBase_Filters_0_Item) FromQueryFilter(v QueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeQueryFilter performs a merge with any union data inside the AggregationBase_Filters_0_Item, using the provided QueryFilter
-func (t *AggregationBase_Filters_0_Item) MergeQueryFilter(v QueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsExistsQueryFilter returns the union data inside the AggregationBase_Filters_0_Item as a ExistsQueryFilter
-func (t AggregationBase_Filters_0_Item) AsExistsQueryFilter() (ExistsQueryFilter, error) {
-	var body ExistsQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromExistsQueryFilter overwrites any union data inside the AggregationBase_Filters_0_Item as the provided ExistsQueryFilter
-func (t *AggregationBase_Filters_0_Item) FromExistsQueryFilter(v ExistsQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeExistsQueryFilter performs a merge with any union data inside the AggregationBase_Filters_0_Item, using the provided ExistsQueryFilter
-func (t *AggregationBase_Filters_0_Item) MergeExistsQueryFilter(v ExistsQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRangeQueryFilter returns the union data inside the AggregationBase_Filters_0_Item as a RangeQueryFilter
-func (t AggregationBase_Filters_0_Item) AsRangeQueryFilter() (RangeQueryFilter, error) {
-	var body RangeQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRangeQueryFilter overwrites any union data inside the AggregationBase_Filters_0_Item as the provided RangeQueryFilter
-func (t *AggregationBase_Filters_0_Item) FromRangeQueryFilter(v RangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRangeQueryFilter performs a merge with any union data inside the AggregationBase_Filters_0_Item, using the provided RangeQueryFilter
-func (t *AggregationBase_Filters_0_Item) MergeRangeQueryFilter(v RangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRelativeRangeQueryFilter returns the union data inside the AggregationBase_Filters_0_Item as a RelativeRangeQueryFilter
-func (t AggregationBase_Filters_0_Item) AsRelativeRangeQueryFilter() (RelativeRangeQueryFilter, error) {
-	var body RelativeRangeQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRelativeRangeQueryFilter overwrites any union data inside the AggregationBase_Filters_0_Item as the provided RelativeRangeQueryFilter
-func (t *AggregationBase_Filters_0_Item) FromRelativeRangeQueryFilter(v RelativeRangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRelativeRangeQueryFilter performs a merge with any union data inside the AggregationBase_Filters_0_Item, using the provided RelativeRangeQueryFilter
-func (t *AggregationBase_Filters_0_Item) MergeRelativeRangeQueryFilter(v RelativeRangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsOrQueryFilter returns the union data inside the AggregationBase_Filters_0_Item as a OrQueryFilter
-func (t AggregationBase_Filters_0_Item) AsOrQueryFilter() (OrQueryFilter, error) {
-	var body OrQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromOrQueryFilter overwrites any union data inside the AggregationBase_Filters_0_Item as the provided OrQueryFilter
-func (t *AggregationBase_Filters_0_Item) FromOrQueryFilter(v OrQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeOrQueryFilter performs a merge with any union data inside the AggregationBase_Filters_0_Item, using the provided OrQueryFilter
-func (t *AggregationBase_Filters_0_Item) MergeOrQueryFilter(v OrQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsArrayMatchQueryFilter returns the union data inside the AggregationBase_Filters_0_Item as a ArrayMatchQueryFilter
-func (t AggregationBase_Filters_0_Item) AsArrayMatchQueryFilter() (ArrayMatchQueryFilter, error) {
-	var body ArrayMatchQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromArrayMatchQueryFilter overwrites any union data inside the AggregationBase_Filters_0_Item as the provided ArrayMatchQueryFilter
-func (t *AggregationBase_Filters_0_Item) FromArrayMatchQueryFilter(v ArrayMatchQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeArrayMatchQueryFilter performs a merge with any union data inside the AggregationBase_Filters_0_Item, using the provided ArrayMatchQueryFilter
-func (t *AggregationBase_Filters_0_Item) MergeArrayMatchQueryFilter(v ArrayMatchQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t AggregationBase_Filters_0_Item) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *AggregationBase_Filters_0_Item) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsAggregationBaseFilters0 returns the union data inside the AggregationBase_Filters as a AggregationBaseFilters0
-func (t AggregationBase_Filters) AsAggregationBaseFilters0() (AggregationBaseFilters0, error) {
-	var body AggregationBaseFilters0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAggregationBaseFilters0 overwrites any union data inside the AggregationBase_Filters as the provided AggregationBaseFilters0
-func (t *AggregationBase_Filters) FromAggregationBaseFilters0(v AggregationBaseFilters0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAggregationBaseFilters0 performs a merge with any union data inside the AggregationBase_Filters, using the provided AggregationBaseFilters0
-func (t *AggregationBase_Filters) MergeAggregationBaseFilters0(v AggregationBaseFilters0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAggregationLogicalFilter returns the union data inside the AggregationBase_Filters as a AggregationLogicalFilter
-func (t AggregationBase_Filters) AsAggregationLogicalFilter() (AggregationLogicalFilter, error) {
-	var body AggregationLogicalFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAggregationLogicalFilter overwrites any union data inside the AggregationBase_Filters as the provided AggregationLogicalFilter
-func (t *AggregationBase_Filters) FromAggregationLogicalFilter(v AggregationLogicalFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAggregationLogicalFilter performs a merge with any union data inside the AggregationBase_Filters, using the provided AggregationLogicalFilter
-func (t *AggregationBase_Filters) MergeAggregationLogicalFilter(v AggregationLogicalFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t AggregationBase_Filters) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *AggregationBase_Filters) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsQueryFilter returns the union data inside the AggregationFilterOperand as a QueryFilter
-func (t AggregationFilterOperand) AsQueryFilter() (QueryFilter, error) {
-	var body QueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromQueryFilter overwrites any union data inside the AggregationFilterOperand as the provided QueryFilter
-func (t *AggregationFilterOperand) FromQueryFilter(v QueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeQueryFilter performs a merge with any union data inside the AggregationFilterOperand, using the provided QueryFilter
-func (t *AggregationFilterOperand) MergeQueryFilter(v QueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsExistsQueryFilter returns the union data inside the AggregationFilterOperand as a ExistsQueryFilter
-func (t AggregationFilterOperand) AsExistsQueryFilter() (ExistsQueryFilter, error) {
-	var body ExistsQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromExistsQueryFilter overwrites any union data inside the AggregationFilterOperand as the provided ExistsQueryFilter
-func (t *AggregationFilterOperand) FromExistsQueryFilter(v ExistsQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeExistsQueryFilter performs a merge with any union data inside the AggregationFilterOperand, using the provided ExistsQueryFilter
-func (t *AggregationFilterOperand) MergeExistsQueryFilter(v ExistsQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRangeQueryFilter returns the union data inside the AggregationFilterOperand as a RangeQueryFilter
-func (t AggregationFilterOperand) AsRangeQueryFilter() (RangeQueryFilter, error) {
-	var body RangeQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRangeQueryFilter overwrites any union data inside the AggregationFilterOperand as the provided RangeQueryFilter
-func (t *AggregationFilterOperand) FromRangeQueryFilter(v RangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRangeQueryFilter performs a merge with any union data inside the AggregationFilterOperand, using the provided RangeQueryFilter
-func (t *AggregationFilterOperand) MergeRangeQueryFilter(v RangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRelativeRangeQueryFilter returns the union data inside the AggregationFilterOperand as a RelativeRangeQueryFilter
-func (t AggregationFilterOperand) AsRelativeRangeQueryFilter() (RelativeRangeQueryFilter, error) {
-	var body RelativeRangeQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRelativeRangeQueryFilter overwrites any union data inside the AggregationFilterOperand as the provided RelativeRangeQueryFilter
-func (t *AggregationFilterOperand) FromRelativeRangeQueryFilter(v RelativeRangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRelativeRangeQueryFilter performs a merge with any union data inside the AggregationFilterOperand, using the provided RelativeRangeQueryFilter
-func (t *AggregationFilterOperand) MergeRelativeRangeQueryFilter(v RelativeRangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsArrayMatchQueryFilter returns the union data inside the AggregationFilterOperand as a ArrayMatchQueryFilter
-func (t AggregationFilterOperand) AsArrayMatchQueryFilter() (ArrayMatchQueryFilter, error) {
-	var body ArrayMatchQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromArrayMatchQueryFilter overwrites any union data inside the AggregationFilterOperand as the provided ArrayMatchQueryFilter
-func (t *AggregationFilterOperand) FromArrayMatchQueryFilter(v ArrayMatchQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeArrayMatchQueryFilter performs a merge with any union data inside the AggregationFilterOperand, using the provided ArrayMatchQueryFilter
-func (t *AggregationFilterOperand) MergeArrayMatchQueryFilter(v ArrayMatchQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAggregationLogicalFilter returns the union data inside the AggregationFilterOperand as a AggregationLogicalFilter
-func (t AggregationFilterOperand) AsAggregationLogicalFilter() (AggregationLogicalFilter, error) {
-	var body AggregationLogicalFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAggregationLogicalFilter overwrites any union data inside the AggregationFilterOperand as the provided AggregationLogicalFilter
-func (t *AggregationFilterOperand) FromAggregationLogicalFilter(v AggregationLogicalFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAggregationLogicalFilter performs a merge with any union data inside the AggregationFilterOperand, using the provided AggregationLogicalFilter
-func (t *AggregationFilterOperand) MergeAggregationLogicalFilter(v AggregationLogicalFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t AggregationFilterOperand) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *AggregationFilterOperand) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsQueryFilter returns the union data inside the AggregationLogicalFilter_Or_Item as a QueryFilter
-func (t AggregationLogicalFilter_Or_Item) AsQueryFilter() (QueryFilter, error) {
-	var body QueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromQueryFilter overwrites any union data inside the AggregationLogicalFilter_Or_Item as the provided QueryFilter
-func (t *AggregationLogicalFilter_Or_Item) FromQueryFilter(v QueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeQueryFilter performs a merge with any union data inside the AggregationLogicalFilter_Or_Item, using the provided QueryFilter
-func (t *AggregationLogicalFilter_Or_Item) MergeQueryFilter(v QueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsExistsQueryFilter returns the union data inside the AggregationLogicalFilter_Or_Item as a ExistsQueryFilter
-func (t AggregationLogicalFilter_Or_Item) AsExistsQueryFilter() (ExistsQueryFilter, error) {
-	var body ExistsQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromExistsQueryFilter overwrites any union data inside the AggregationLogicalFilter_Or_Item as the provided ExistsQueryFilter
-func (t *AggregationLogicalFilter_Or_Item) FromExistsQueryFilter(v ExistsQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeExistsQueryFilter performs a merge with any union data inside the AggregationLogicalFilter_Or_Item, using the provided ExistsQueryFilter
-func (t *AggregationLogicalFilter_Or_Item) MergeExistsQueryFilter(v ExistsQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRangeQueryFilter returns the union data inside the AggregationLogicalFilter_Or_Item as a RangeQueryFilter
-func (t AggregationLogicalFilter_Or_Item) AsRangeQueryFilter() (RangeQueryFilter, error) {
-	var body RangeQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRangeQueryFilter overwrites any union data inside the AggregationLogicalFilter_Or_Item as the provided RangeQueryFilter
-func (t *AggregationLogicalFilter_Or_Item) FromRangeQueryFilter(v RangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRangeQueryFilter performs a merge with any union data inside the AggregationLogicalFilter_Or_Item, using the provided RangeQueryFilter
-func (t *AggregationLogicalFilter_Or_Item) MergeRangeQueryFilter(v RangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRelativeRangeQueryFilter returns the union data inside the AggregationLogicalFilter_Or_Item as a RelativeRangeQueryFilter
-func (t AggregationLogicalFilter_Or_Item) AsRelativeRangeQueryFilter() (RelativeRangeQueryFilter, error) {
-	var body RelativeRangeQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRelativeRangeQueryFilter overwrites any union data inside the AggregationLogicalFilter_Or_Item as the provided RelativeRangeQueryFilter
-func (t *AggregationLogicalFilter_Or_Item) FromRelativeRangeQueryFilter(v RelativeRangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRelativeRangeQueryFilter performs a merge with any union data inside the AggregationLogicalFilter_Or_Item, using the provided RelativeRangeQueryFilter
-func (t *AggregationLogicalFilter_Or_Item) MergeRelativeRangeQueryFilter(v RelativeRangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsArrayMatchQueryFilter returns the union data inside the AggregationLogicalFilter_Or_Item as a ArrayMatchQueryFilter
-func (t AggregationLogicalFilter_Or_Item) AsArrayMatchQueryFilter() (ArrayMatchQueryFilter, error) {
-	var body ArrayMatchQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromArrayMatchQueryFilter overwrites any union data inside the AggregationLogicalFilter_Or_Item as the provided ArrayMatchQueryFilter
-func (t *AggregationLogicalFilter_Or_Item) FromArrayMatchQueryFilter(v ArrayMatchQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeArrayMatchQueryFilter performs a merge with any union data inside the AggregationLogicalFilter_Or_Item, using the provided ArrayMatchQueryFilter
-func (t *AggregationLogicalFilter_Or_Item) MergeArrayMatchQueryFilter(v ArrayMatchQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAggregationLogicalFilter returns the union data inside the AggregationLogicalFilter_Or_Item as a AggregationLogicalFilter
-func (t AggregationLogicalFilter_Or_Item) AsAggregationLogicalFilter() (AggregationLogicalFilter, error) {
-	var body AggregationLogicalFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAggregationLogicalFilter overwrites any union data inside the AggregationLogicalFilter_Or_Item as the provided AggregationLogicalFilter
-func (t *AggregationLogicalFilter_Or_Item) FromAggregationLogicalFilter(v AggregationLogicalFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAggregationLogicalFilter performs a merge with any union data inside the AggregationLogicalFilter_Or_Item, using the provided AggregationLogicalFilter
-func (t *AggregationLogicalFilter_Or_Item) MergeAggregationLogicalFilter(v AggregationLogicalFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t AggregationLogicalFilter_Or_Item) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *AggregationLogicalFilter_Or_Item) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsAggregationRequestWithValue returns the union data inside the AggregationRequest as a AggregationRequestWithValue
-func (t AggregationRequest) AsAggregationRequestWithValue() (AggregationRequestWithValue, error) {
-	var body AggregationRequestWithValue
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAggregationRequestWithValue overwrites any union data inside the AggregationRequest as the provided AggregationRequestWithValue
-func (t *AggregationRequest) FromAggregationRequestWithValue(v AggregationRequestWithValue) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAggregationRequestWithValue performs a merge with any union data inside the AggregationRequest, using the provided AggregationRequestWithValue
-func (t *AggregationRequest) MergeAggregationRequestWithValue(v AggregationRequestWithValue) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAggregationRequestWithoutValue returns the union data inside the AggregationRequest as a AggregationRequestWithoutValue
-func (t AggregationRequest) AsAggregationRequestWithoutValue() (AggregationRequestWithoutValue, error) {
-	var body AggregationRequestWithoutValue
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAggregationRequestWithoutValue overwrites any union data inside the AggregationRequest as the provided AggregationRequestWithoutValue
-func (t *AggregationRequest) FromAggregationRequestWithoutValue(v AggregationRequestWithoutValue) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAggregationRequestWithoutValue performs a merge with any union data inside the AggregationRequest, using the provided AggregationRequestWithoutValue
-func (t *AggregationRequest) MergeAggregationRequestWithoutValue(v AggregationRequestWithoutValue) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t AggregationRequest) Discriminator() (string, error) {
-	var discriminator struct {
-		Discriminator string `json:"aggregation_type"`
-	}
-	err := json.Unmarshal(t.union, &discriminator)
-	return discriminator.Discriminator, err
-}
-
-func (t AggregationRequest) ValueByDiscriminator() (interface{}, error) {
-	discriminator, err := t.Discriminator()
-	if err != nil {
-		return nil, err
-	}
-	switch discriminator {
-	case "$avg":
-		return t.AsAggregationRequestWithValue()
-	case "$count":
-		return t.AsAggregationRequestWithoutValue()
-	case "$count_uniq":
-		return t.AsAggregationRequestWithValue()
-	case "$first":
-		return t.AsAggregationRequestWithValue()
-	case "$last":
-		return t.AsAggregationRequestWithValue()
-	case "$max":
-		return t.AsAggregationRequestWithValue()
-	case "$min":
-		return t.AsAggregationRequestWithValue()
-	case "$sum":
-		return t.AsAggregationRequestWithValue()
-	default:
-		return nil, errors.New("unknown discriminator value: " + discriminator)
-	}
-}
-
-func (t AggregationRequest) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *AggregationRequest) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsQueryFilter returns the union data inside the AggregationRequestWithValue_Filters_0_Item as a QueryFilter
-func (t AggregationRequestWithValue_Filters_0_Item) AsQueryFilter() (QueryFilter, error) {
-	var body QueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromQueryFilter overwrites any union data inside the AggregationRequestWithValue_Filters_0_Item as the provided QueryFilter
-func (t *AggregationRequestWithValue_Filters_0_Item) FromQueryFilter(v QueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeQueryFilter performs a merge with any union data inside the AggregationRequestWithValue_Filters_0_Item, using the provided QueryFilter
-func (t *AggregationRequestWithValue_Filters_0_Item) MergeQueryFilter(v QueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsExistsQueryFilter returns the union data inside the AggregationRequestWithValue_Filters_0_Item as a ExistsQueryFilter
-func (t AggregationRequestWithValue_Filters_0_Item) AsExistsQueryFilter() (ExistsQueryFilter, error) {
-	var body ExistsQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromExistsQueryFilter overwrites any union data inside the AggregationRequestWithValue_Filters_0_Item as the provided ExistsQueryFilter
-func (t *AggregationRequestWithValue_Filters_0_Item) FromExistsQueryFilter(v ExistsQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeExistsQueryFilter performs a merge with any union data inside the AggregationRequestWithValue_Filters_0_Item, using the provided ExistsQueryFilter
-func (t *AggregationRequestWithValue_Filters_0_Item) MergeExistsQueryFilter(v ExistsQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRangeQueryFilter returns the union data inside the AggregationRequestWithValue_Filters_0_Item as a RangeQueryFilter
-func (t AggregationRequestWithValue_Filters_0_Item) AsRangeQueryFilter() (RangeQueryFilter, error) {
-	var body RangeQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRangeQueryFilter overwrites any union data inside the AggregationRequestWithValue_Filters_0_Item as the provided RangeQueryFilter
-func (t *AggregationRequestWithValue_Filters_0_Item) FromRangeQueryFilter(v RangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRangeQueryFilter performs a merge with any union data inside the AggregationRequestWithValue_Filters_0_Item, using the provided RangeQueryFilter
-func (t *AggregationRequestWithValue_Filters_0_Item) MergeRangeQueryFilter(v RangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRelativeRangeQueryFilter returns the union data inside the AggregationRequestWithValue_Filters_0_Item as a RelativeRangeQueryFilter
-func (t AggregationRequestWithValue_Filters_0_Item) AsRelativeRangeQueryFilter() (RelativeRangeQueryFilter, error) {
-	var body RelativeRangeQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRelativeRangeQueryFilter overwrites any union data inside the AggregationRequestWithValue_Filters_0_Item as the provided RelativeRangeQueryFilter
-func (t *AggregationRequestWithValue_Filters_0_Item) FromRelativeRangeQueryFilter(v RelativeRangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRelativeRangeQueryFilter performs a merge with any union data inside the AggregationRequestWithValue_Filters_0_Item, using the provided RelativeRangeQueryFilter
-func (t *AggregationRequestWithValue_Filters_0_Item) MergeRelativeRangeQueryFilter(v RelativeRangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsOrQueryFilter returns the union data inside the AggregationRequestWithValue_Filters_0_Item as a OrQueryFilter
-func (t AggregationRequestWithValue_Filters_0_Item) AsOrQueryFilter() (OrQueryFilter, error) {
-	var body OrQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromOrQueryFilter overwrites any union data inside the AggregationRequestWithValue_Filters_0_Item as the provided OrQueryFilter
-func (t *AggregationRequestWithValue_Filters_0_Item) FromOrQueryFilter(v OrQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeOrQueryFilter performs a merge with any union data inside the AggregationRequestWithValue_Filters_0_Item, using the provided OrQueryFilter
-func (t *AggregationRequestWithValue_Filters_0_Item) MergeOrQueryFilter(v OrQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsArrayMatchQueryFilter returns the union data inside the AggregationRequestWithValue_Filters_0_Item as a ArrayMatchQueryFilter
-func (t AggregationRequestWithValue_Filters_0_Item) AsArrayMatchQueryFilter() (ArrayMatchQueryFilter, error) {
-	var body ArrayMatchQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromArrayMatchQueryFilter overwrites any union data inside the AggregationRequestWithValue_Filters_0_Item as the provided ArrayMatchQueryFilter
-func (t *AggregationRequestWithValue_Filters_0_Item) FromArrayMatchQueryFilter(v ArrayMatchQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeArrayMatchQueryFilter performs a merge with any union data inside the AggregationRequestWithValue_Filters_0_Item, using the provided ArrayMatchQueryFilter
-func (t *AggregationRequestWithValue_Filters_0_Item) MergeArrayMatchQueryFilter(v ArrayMatchQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t AggregationRequestWithValue_Filters_0_Item) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *AggregationRequestWithValue_Filters_0_Item) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsAggregationRequestWithValueFilters0 returns the union data inside the AggregationRequestWithValue_Filters as a AggregationRequestWithValueFilters0
-func (t AggregationRequestWithValue_Filters) AsAggregationRequestWithValueFilters0() (AggregationRequestWithValueFilters0, error) {
-	var body AggregationRequestWithValueFilters0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAggregationRequestWithValueFilters0 overwrites any union data inside the AggregationRequestWithValue_Filters as the provided AggregationRequestWithValueFilters0
-func (t *AggregationRequestWithValue_Filters) FromAggregationRequestWithValueFilters0(v AggregationRequestWithValueFilters0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAggregationRequestWithValueFilters0 performs a merge with any union data inside the AggregationRequestWithValue_Filters, using the provided AggregationRequestWithValueFilters0
-func (t *AggregationRequestWithValue_Filters) MergeAggregationRequestWithValueFilters0(v AggregationRequestWithValueFilters0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAggregationLogicalFilter returns the union data inside the AggregationRequestWithValue_Filters as a AggregationLogicalFilter
-func (t AggregationRequestWithValue_Filters) AsAggregationLogicalFilter() (AggregationLogicalFilter, error) {
-	var body AggregationLogicalFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAggregationLogicalFilter overwrites any union data inside the AggregationRequestWithValue_Filters as the provided AggregationLogicalFilter
-func (t *AggregationRequestWithValue_Filters) FromAggregationLogicalFilter(v AggregationLogicalFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAggregationLogicalFilter performs a merge with any union data inside the AggregationRequestWithValue_Filters, using the provided AggregationLogicalFilter
-func (t *AggregationRequestWithValue_Filters) MergeAggregationLogicalFilter(v AggregationLogicalFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t AggregationRequestWithValue_Filters) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *AggregationRequestWithValue_Filters) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsQueryFilter returns the union data inside the AggregationRequestWithoutValue_Filters_0_Item as a QueryFilter
-func (t AggregationRequestWithoutValue_Filters_0_Item) AsQueryFilter() (QueryFilter, error) {
-	var body QueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromQueryFilter overwrites any union data inside the AggregationRequestWithoutValue_Filters_0_Item as the provided QueryFilter
-func (t *AggregationRequestWithoutValue_Filters_0_Item) FromQueryFilter(v QueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeQueryFilter performs a merge with any union data inside the AggregationRequestWithoutValue_Filters_0_Item, using the provided QueryFilter
-func (t *AggregationRequestWithoutValue_Filters_0_Item) MergeQueryFilter(v QueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsExistsQueryFilter returns the union data inside the AggregationRequestWithoutValue_Filters_0_Item as a ExistsQueryFilter
-func (t AggregationRequestWithoutValue_Filters_0_Item) AsExistsQueryFilter() (ExistsQueryFilter, error) {
-	var body ExistsQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromExistsQueryFilter overwrites any union data inside the AggregationRequestWithoutValue_Filters_0_Item as the provided ExistsQueryFilter
-func (t *AggregationRequestWithoutValue_Filters_0_Item) FromExistsQueryFilter(v ExistsQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeExistsQueryFilter performs a merge with any union data inside the AggregationRequestWithoutValue_Filters_0_Item, using the provided ExistsQueryFilter
-func (t *AggregationRequestWithoutValue_Filters_0_Item) MergeExistsQueryFilter(v ExistsQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRangeQueryFilter returns the union data inside the AggregationRequestWithoutValue_Filters_0_Item as a RangeQueryFilter
-func (t AggregationRequestWithoutValue_Filters_0_Item) AsRangeQueryFilter() (RangeQueryFilter, error) {
-	var body RangeQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRangeQueryFilter overwrites any union data inside the AggregationRequestWithoutValue_Filters_0_Item as the provided RangeQueryFilter
-func (t *AggregationRequestWithoutValue_Filters_0_Item) FromRangeQueryFilter(v RangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRangeQueryFilter performs a merge with any union data inside the AggregationRequestWithoutValue_Filters_0_Item, using the provided RangeQueryFilter
-func (t *AggregationRequestWithoutValue_Filters_0_Item) MergeRangeQueryFilter(v RangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRelativeRangeQueryFilter returns the union data inside the AggregationRequestWithoutValue_Filters_0_Item as a RelativeRangeQueryFilter
-func (t AggregationRequestWithoutValue_Filters_0_Item) AsRelativeRangeQueryFilter() (RelativeRangeQueryFilter, error) {
-	var body RelativeRangeQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRelativeRangeQueryFilter overwrites any union data inside the AggregationRequestWithoutValue_Filters_0_Item as the provided RelativeRangeQueryFilter
-func (t *AggregationRequestWithoutValue_Filters_0_Item) FromRelativeRangeQueryFilter(v RelativeRangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRelativeRangeQueryFilter performs a merge with any union data inside the AggregationRequestWithoutValue_Filters_0_Item, using the provided RelativeRangeQueryFilter
-func (t *AggregationRequestWithoutValue_Filters_0_Item) MergeRelativeRangeQueryFilter(v RelativeRangeQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsOrQueryFilter returns the union data inside the AggregationRequestWithoutValue_Filters_0_Item as a OrQueryFilter
-func (t AggregationRequestWithoutValue_Filters_0_Item) AsOrQueryFilter() (OrQueryFilter, error) {
-	var body OrQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromOrQueryFilter overwrites any union data inside the AggregationRequestWithoutValue_Filters_0_Item as the provided OrQueryFilter
-func (t *AggregationRequestWithoutValue_Filters_0_Item) FromOrQueryFilter(v OrQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeOrQueryFilter performs a merge with any union data inside the AggregationRequestWithoutValue_Filters_0_Item, using the provided OrQueryFilter
-func (t *AggregationRequestWithoutValue_Filters_0_Item) MergeOrQueryFilter(v OrQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsArrayMatchQueryFilter returns the union data inside the AggregationRequestWithoutValue_Filters_0_Item as a ArrayMatchQueryFilter
-func (t AggregationRequestWithoutValue_Filters_0_Item) AsArrayMatchQueryFilter() (ArrayMatchQueryFilter, error) {
-	var body ArrayMatchQueryFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromArrayMatchQueryFilter overwrites any union data inside the AggregationRequestWithoutValue_Filters_0_Item as the provided ArrayMatchQueryFilter
-func (t *AggregationRequestWithoutValue_Filters_0_Item) FromArrayMatchQueryFilter(v ArrayMatchQueryFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeArrayMatchQueryFilter performs a merge with any union data inside the AggregationRequestWithoutValue_Filters_0_Item, using the provided ArrayMatchQueryFilter
-func (t *AggregationRequestWithoutValue_Filters_0_Item) MergeArrayMatchQueryFilter(v ArrayMatchQueryFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t AggregationRequestWithoutValue_Filters_0_Item) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *AggregationRequestWithoutValue_Filters_0_Item) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsAggregationRequestWithoutValueFilters0 returns the union data inside the AggregationRequestWithoutValue_Filters as a AggregationRequestWithoutValueFilters0
-func (t AggregationRequestWithoutValue_Filters) AsAggregationRequestWithoutValueFilters0() (AggregationRequestWithoutValueFilters0, error) {
-	var body AggregationRequestWithoutValueFilters0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAggregationRequestWithoutValueFilters0 overwrites any union data inside the AggregationRequestWithoutValue_Filters as the provided AggregationRequestWithoutValueFilters0
-func (t *AggregationRequestWithoutValue_Filters) FromAggregationRequestWithoutValueFilters0(v AggregationRequestWithoutValueFilters0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAggregationRequestWithoutValueFilters0 performs a merge with any union data inside the AggregationRequestWithoutValue_Filters, using the provided AggregationRequestWithoutValueFilters0
-func (t *AggregationRequestWithoutValue_Filters) MergeAggregationRequestWithoutValueFilters0(v AggregationRequestWithoutValueFilters0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsAggregationLogicalFilter returns the union data inside the AggregationRequestWithoutValue_Filters as a AggregationLogicalFilter
-func (t AggregationRequestWithoutValue_Filters) AsAggregationLogicalFilter() (AggregationLogicalFilter, error) {
-	var body AggregationLogicalFilter
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAggregationLogicalFilter overwrites any union data inside the AggregationRequestWithoutValue_Filters as the provided AggregationLogicalFilter
-func (t *AggregationRequestWithoutValue_Filters) FromAggregationLogicalFilter(v AggregationLogicalFilter) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAggregationLogicalFilter performs a merge with any union data inside the AggregationRequestWithoutValue_Filters, using the provided AggregationLogicalFilter
-func (t *AggregationRequestWithoutValue_Filters) MergeAggregationLogicalFilter(v AggregationLogicalFilter) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t AggregationRequestWithoutValue_Filters) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *AggregationRequestWithoutValue_Filters) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
 }
 
 // AsQueryFilter returns the union data inside the ArrayMatchQueryFilter_Value_Item as a QueryFilter
@@ -14661,94 +13096,6 @@ func (t *ListQueryFilter_Value) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsMetadata0 returns the union data inside the Metadata_AdditionalProperties as a Metadata0
-func (t Metadata_AdditionalProperties) AsMetadata0() (Metadata0, error) {
-	var body Metadata0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMetadata0 overwrites any union data inside the Metadata_AdditionalProperties as the provided Metadata0
-func (t *Metadata_AdditionalProperties) FromMetadata0(v Metadata0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMetadata0 performs a merge with any union data inside the Metadata_AdditionalProperties, using the provided Metadata0
-func (t *Metadata_AdditionalProperties) MergeMetadata0(v Metadata0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMetadata1 returns the union data inside the Metadata_AdditionalProperties as a Metadata1
-func (t Metadata_AdditionalProperties) AsMetadata1() (Metadata1, error) {
-	var body Metadata1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMetadata1 overwrites any union data inside the Metadata_AdditionalProperties as the provided Metadata1
-func (t *Metadata_AdditionalProperties) FromMetadata1(v Metadata1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMetadata1 performs a merge with any union data inside the Metadata_AdditionalProperties, using the provided Metadata1
-func (t *Metadata_AdditionalProperties) MergeMetadata1(v Metadata1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsMetadata2 returns the union data inside the Metadata_AdditionalProperties as a Metadata2
-func (t Metadata_AdditionalProperties) AsMetadata2() (Metadata2, error) {
-	var body Metadata2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromMetadata2 overwrites any union data inside the Metadata_AdditionalProperties as the provided Metadata2
-func (t *Metadata_AdditionalProperties) FromMetadata2(v Metadata2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeMetadata2 performs a merge with any union data inside the Metadata_AdditionalProperties, using the provided Metadata2
-func (t *Metadata_AdditionalProperties) MergeMetadata2(v Metadata2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t Metadata_AdditionalProperties) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *Metadata_AdditionalProperties) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // AsHavingQueryFilter returns the union data inside the OrHavingQueryFilter_Value_Item as a HavingQueryFilter
 func (t OrHavingQueryFilter_Value_Item) AsHavingQueryFilter() (HavingQueryFilter, error) {
 	var body HavingQueryFilter
@@ -16772,7 +15119,14 @@ type ClientInterface interface {
 
 	// GroupEventsWithBody Group Events
 	//
-	// Aggregate on events.
+	// Groups the events that match the filters and calculates one row of aggregates for each group. This is the equivalent of `GROUP BY` in SQL.
+	//
+	// - `group_by.fields` sets the groups, for example `device.fingerprint` or `ip.address`.
+	// - Each entry in `columns` needs a `field`, a `name` and a `func` (for example `$count`, `$max`, `$last`, `$top_k`).
+	// - Always add a `$range` filter on `created_at`, and filter on `type` and `status` to analyze one user action.
+	// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the functions that each field allows.
+	//
+	// Example: the devices that registered the most accounts in one week, with the highest Account Abuse Score and the most frequent signals of each device, is `{"filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}]}, "group_by": {"fields": [{"field": "device.fingerprint"}]}, "columns": [{"func": "$last", "name": "device", "field": "device.fingerprint"}, {"func": "$count", "name": "accounts", "field": "user.id", "options": {"distinct": true}}, {"func": "$max", "name": "max_abuse_score", "field": "scores.account_abuse.score"}, {"func": "$top_k", "name": "top_signals", "field": "triggered_signals", "options": {"size": 10}}], "sort": {"field": "user.id", "func": "$count", "options": {"distinct": true}, "order": "desc"}, "page": 1, "results_size": 50}`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16781,7 +15135,14 @@ type ClientInterface interface {
 
 	// GroupEvents Group Events
 	//
-	// Aggregate on events.
+	// Groups the events that match the filters and calculates one row of aggregates for each group. This is the equivalent of `GROUP BY` in SQL.
+	//
+	// - `group_by.fields` sets the groups, for example `device.fingerprint` or `ip.address`.
+	// - Each entry in `columns` needs a `field`, a `name` and a `func` (for example `$count`, `$max`, `$last`, `$top_k`).
+	// - Always add a `$range` filter on `created_at`, and filter on `type` and `status` to analyze one user action.
+	// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the functions that each field allows.
+	//
+	// Example: the devices that registered the most accounts in one week, with the highest Account Abuse Score and the most frequent signals of each device, is `{"filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}]}, "group_by": {"fields": [{"field": "device.fingerprint"}]}, "columns": [{"func": "$last", "name": "device", "field": "device.fingerprint"}, {"func": "$count", "name": "accounts", "field": "user.id", "options": {"distinct": true}}, {"func": "$max", "name": "max_abuse_score", "field": "scores.account_abuse.score"}, {"func": "$top_k", "name": "top_signals", "field": "triggered_signals", "options": {"size": 10}}], "sort": {"field": "user.id", "func": "$count", "options": {"distinct": true}, "order": "desc"}, "page": 1, "results_size": 50}`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -16790,7 +15151,22 @@ type ClientInterface interface {
 
 	// QueryEventsWithBody Search Events
 	//
-	// Search for events.
+	// Returns the events that match the filters, or the number of these events.
+	//
+	// - Write `filters` as a filter tree: an object with one key, `$and` or `$or`, whose array holds filters or other nodes.
+	// - Always add a `$range` filter on `created_at`.
+	// - Filter on `type` and `status` to analyze one user action, for example `$registration` with `$succeeded`. One user action can have more than one event.
+	// - Set `query_type` to `$count` to get only `total_count`. Example: the number of successful registrations with an Account Abuse Score above 0.9 is `{"query_type": "$count", "filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}, {"field": "scores.account_abuse.score", "op": "$range", "value": {"gt": 0.9}}]}}`.
+	// - The scores are `scores.account_abuse.score`, `scores.account_takeover.score` and `scores.bot.score`. Each score is from 0.0 to 1.0, and a higher value means a higher risk.
+	// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the field names and the operations of each field.
+	// - A score is null when Castle did not calculate it. Do not count a null score as a low score.
+	// - The signals of an event are in `triggered_signals`.
+	//
+	// Limits of the results:
+	//
+	// - Do not assume that most of the traffic is legitimate. In a signup attack, most of the registrations of a period can be abusive.
+	// - An event with a low score and no signals is not proof of a legitimate user. The share of events above a threshold is not the share of abuse. False positives and false negatives can move it in the two directions.
+	// - A signal is evidence, not a verdict. The same signal on many accounts of one device or one IP address is strong evidence.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -16799,7 +15175,22 @@ type ClientInterface interface {
 
 	// QueryEvents Search Events
 	//
-	// Search for events.
+	// Returns the events that match the filters, or the number of these events.
+	//
+	// - Write `filters` as a filter tree: an object with one key, `$and` or `$or`, whose array holds filters or other nodes.
+	// - Always add a `$range` filter on `created_at`.
+	// - Filter on `type` and `status` to analyze one user action, for example `$registration` with `$succeeded`. One user action can have more than one event.
+	// - Set `query_type` to `$count` to get only `total_count`. Example: the number of successful registrations with an Account Abuse Score above 0.9 is `{"query_type": "$count", "filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}, {"field": "scores.account_abuse.score", "op": "$range", "value": {"gt": 0.9}}]}}`.
+	// - The scores are `scores.account_abuse.score`, `scores.account_takeover.score` and `scores.bot.score`. Each score is from 0.0 to 1.0, and a higher value means a higher risk.
+	// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the field names and the operations of each field.
+	// - A score is null when Castle did not calculate it. Do not count a null score as a low score.
+	// - The signals of an event are in `triggered_signals`.
+	//
+	// Limits of the results:
+	//
+	// - Do not assume that most of the traffic is legitimate. In a signup attack, most of the registrations of a period can be abusive.
+	// - An event with a low score and no signals is not proof of a legitimate user. The share of events above a threshold is not the share of abuse. False positives and false negatives can move it in the two directions.
+	// - A signal is evidence, not a verdict. The same signal on many accounts of one device or one IP address is strong evidence.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -16815,7 +15206,7 @@ type ClientInterface interface {
 
 	// FilterWithBody Filter
 	//
-	// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://docs.castle.io/docs/login-activity) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+	// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://castle.io/docs/login-activity) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 	//
 	// **At minimum the `User-Agent` key is required in the `headers` object.**
 	//
@@ -16826,7 +15217,7 @@ type ClientInterface interface {
 
 	// Filter Filter
 	//
-	// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://docs.castle.io/docs/login-activity) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+	// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://castle.io/docs/login-activity) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 	//
 	// **At minimum the `User-Agent` key is required in the `headers` object.**
 	//
@@ -17067,7 +15458,7 @@ type ClientInterface interface {
 	// GDPR introduced [Article 15: Right of access by the data subject](https://gdpr-info.eu/art-15-gdpr/). This states that users have the right to request access to the data held on them. If you receive this request from your user, you may also need to forward the request to your vendors, such as Castle, so that the vendor can provide data related to this user as well.
 	// This API endpoint is designed to be used for these User Data Access Requests.
 	//
-	// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://docs.castle.io/docs/gdpr-compliance#user-data-access-requests).
+	// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://castle.io/docs/gdpr-compliance#user-data-access-requests).
 	//
 	// When calling this endpoint, Castle will compile records pertaining to the associated user. When the data compilation is completed, an email containing a data download link will be sent to the configured privacy email address.
 	//
@@ -17081,7 +15472,7 @@ type ClientInterface interface {
 	// GDPR introduced [Article 15: Right of access by the data subject](https://gdpr-info.eu/art-15-gdpr/). This states that users have the right to request access to the data held on them. If you receive this request from your user, you may also need to forward the request to your vendors, such as Castle, so that the vendor can provide data related to this user as well.
 	// This API endpoint is designed to be used for these User Data Access Requests.
 	//
-	// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://docs.castle.io/docs/gdpr-compliance#user-data-access-requests).
+	// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://castle.io/docs/gdpr-compliance#user-data-access-requests).
 	//
 	// When calling this endpoint, Castle will compile records pertaining to the associated user. When the data compilation is completed, an email containing a data download link will be sent to the configured privacy email address.
 	//
@@ -17105,7 +15496,7 @@ type ClientInterface interface {
 	// GDPR introduced [Article 15: Right of access by the data subject](https://gdpr-info.eu/art-15-gdpr/). This states that users have the right to request access to the data held on them. If you receive this request from your user, you may also need to forward the request to your vendors, such as Castle, so that the vendor can provide data related to this user as well.
 	// This API endpoint is designed to be used for these User Data Access Requests.
 	//
-	// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://docs.castle.io/docs/gdpr-compliance#user-data-access-requests).
+	// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://castle.io/docs/gdpr-compliance#user-data-access-requests).
 	//
 	// When calling this endpoint, Castle will compile records pertaining to the associated user. When the data compilation is completed, an email containing a data download link will be sent to the configured privacy email address.
 	//
@@ -17116,7 +15507,7 @@ type ClientInterface interface {
 
 	// RiskWithBody Risk
 	//
-	// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://docs.castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+	// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -17125,7 +15516,7 @@ type ClientInterface interface {
 
 	// Risk Risk
 	//
-	// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://docs.castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+	// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -17135,7 +15526,14 @@ type ClientInterface interface {
 
 // GroupEventsWithBody Group Events
 //
-// Aggregate on events.
+// Groups the events that match the filters and calculates one row of aggregates for each group. This is the equivalent of `GROUP BY` in SQL.
+//
+// - `group_by.fields` sets the groups, for example `device.fingerprint` or `ip.address`.
+// - Each entry in `columns` needs a `field`, a `name` and a `func` (for example `$count`, `$max`, `$last`, `$top_k`).
+// - Always add a `$range` filter on `created_at`, and filter on `type` and `status` to analyze one user action.
+// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the functions that each field allows.
+//
+// Example: the devices that registered the most accounts in one week, with the highest Account Abuse Score and the most frequent signals of each device, is `{"filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}]}, "group_by": {"fields": [{"field": "device.fingerprint"}]}, "columns": [{"func": "$last", "name": "device", "field": "device.fingerprint"}, {"func": "$count", "name": "accounts", "field": "user.id", "options": {"distinct": true}}, {"func": "$max", "name": "max_abuse_score", "field": "scores.account_abuse.score"}, {"func": "$top_k", "name": "top_signals", "field": "triggered_signals", "options": {"size": 10}}], "sort": {"field": "user.id", "func": "$count", "options": {"distinct": true}, "order": "desc"}, "page": 1, "results_size": 50}`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -17154,7 +15552,14 @@ func (c *Client) GroupEventsWithBody(ctx context.Context, contentType string, bo
 
 // GroupEvents Group Events
 //
-// Aggregate on events.
+// Groups the events that match the filters and calculates one row of aggregates for each group. This is the equivalent of `GROUP BY` in SQL.
+//
+// - `group_by.fields` sets the groups, for example `device.fingerprint` or `ip.address`.
+// - Each entry in `columns` needs a `field`, a `name` and a `func` (for example `$count`, `$max`, `$last`, `$top_k`).
+// - Always add a `$range` filter on `created_at`, and filter on `type` and `status` to analyze one user action.
+// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the functions that each field allows.
+//
+// Example: the devices that registered the most accounts in one week, with the highest Account Abuse Score and the most frequent signals of each device, is `{"filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}]}, "group_by": {"fields": [{"field": "device.fingerprint"}]}, "columns": [{"func": "$last", "name": "device", "field": "device.fingerprint"}, {"func": "$count", "name": "accounts", "field": "user.id", "options": {"distinct": true}}, {"func": "$max", "name": "max_abuse_score", "field": "scores.account_abuse.score"}, {"func": "$top_k", "name": "top_signals", "field": "triggered_signals", "options": {"size": 10}}], "sort": {"field": "user.id", "func": "$count", "options": {"distinct": true}, "order": "desc"}, "page": 1, "results_size": 50}`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -17173,7 +15578,22 @@ func (c *Client) GroupEvents(ctx context.Context, body GroupEventsJSONRequestBod
 
 // QueryEventsWithBody Search Events
 //
-// Search for events.
+// Returns the events that match the filters, or the number of these events.
+//
+// - Write `filters` as a filter tree: an object with one key, `$and` or `$or`, whose array holds filters or other nodes.
+// - Always add a `$range` filter on `created_at`.
+// - Filter on `type` and `status` to analyze one user action, for example `$registration` with `$succeeded`. One user action can have more than one event.
+// - Set `query_type` to `$count` to get only `total_count`. Example: the number of successful registrations with an Account Abuse Score above 0.9 is `{"query_type": "$count", "filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}, {"field": "scores.account_abuse.score", "op": "$range", "value": {"gt": 0.9}}]}}`.
+// - The scores are `scores.account_abuse.score`, `scores.account_takeover.score` and `scores.bot.score`. Each score is from 0.0 to 1.0, and a higher value means a higher risk.
+// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the field names and the operations of each field.
+// - A score is null when Castle did not calculate it. Do not count a null score as a low score.
+// - The signals of an event are in `triggered_signals`.
+//
+// Limits of the results:
+//
+// - Do not assume that most of the traffic is legitimate. In a signup attack, most of the registrations of a period can be abusive.
+// - An event with a low score and no signals is not proof of a legitimate user. The share of events above a threshold is not the share of abuse. False positives and false negatives can move it in the two directions.
+// - A signal is evidence, not a verdict. The same signal on many accounts of one device or one IP address is strong evidence.
 //
 // Takes any type of body and a specified content type.
 //
@@ -17192,7 +15612,22 @@ func (c *Client) QueryEventsWithBody(ctx context.Context, contentType string, bo
 
 // QueryEvents Search Events
 //
-// Search for events.
+// Returns the events that match the filters, or the number of these events.
+//
+// - Write `filters` as a filter tree: an object with one key, `$and` or `$or`, whose array holds filters or other nodes.
+// - Always add a `$range` filter on `created_at`.
+// - Filter on `type` and `status` to analyze one user action, for example `$registration` with `$succeeded`. One user action can have more than one event.
+// - Set `query_type` to `$count` to get only `total_count`. Example: the number of successful registrations with an Account Abuse Score above 0.9 is `{"query_type": "$count", "filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}, {"field": "scores.account_abuse.score", "op": "$range", "value": {"gt": 0.9}}]}}`.
+// - The scores are `scores.account_abuse.score`, `scores.account_takeover.score` and `scores.bot.score`. Each score is from 0.0 to 1.0, and a higher value means a higher risk.
+// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the field names and the operations of each field.
+// - A score is null when Castle did not calculate it. Do not count a null score as a low score.
+// - The signals of an event are in `triggered_signals`.
+//
+// Limits of the results:
+//
+// - Do not assume that most of the traffic is legitimate. In a signup attack, most of the registrations of a period can be abusive.
+// - An event with a low score and no signals is not proof of a legitimate user. The share of events above a threshold is not the share of abuse. False positives and false negatives can move it in the two directions.
+// - A signal is evidence, not a verdict. The same signal on many accounts of one device or one IP address is strong evidence.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -17228,7 +15663,7 @@ func (c *Client) GetEventSchema(ctx context.Context, reqEditors ...RequestEditor
 
 // FilterWithBody Filter
 //
-// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://docs.castle.io/docs/login-activity) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://castle.io/docs/login-activity) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 //
 // **At minimum the `User-Agent` key is required in the `headers` object.**
 //
@@ -17249,7 +15684,7 @@ func (c *Client) FilterWithBody(ctx context.Context, contentType string, body io
 
 // Filter Filter
 //
-// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://docs.castle.io/docs/login-activity) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://castle.io/docs/login-activity) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 //
 // **At minimum the `User-Agent` key is required in the `headers` object.**
 //
@@ -17800,7 +16235,7 @@ func (c *Client) DeleteUserPrivacy(ctx context.Context, body DeleteUserPrivacyJS
 // GDPR introduced [Article 15: Right of access by the data subject](https://gdpr-info.eu/art-15-gdpr/). This states that users have the right to request access to the data held on them. If you receive this request from your user, you may also need to forward the request to your vendors, such as Castle, so that the vendor can provide data related to this user as well.
 // This API endpoint is designed to be used for these User Data Access Requests.
 //
-// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://docs.castle.io/docs/gdpr-compliance#user-data-access-requests).
+// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://castle.io/docs/gdpr-compliance#user-data-access-requests).
 //
 // When calling this endpoint, Castle will compile records pertaining to the associated user. When the data compilation is completed, an email containing a data download link will be sent to the configured privacy email address.
 //
@@ -17824,7 +16259,7 @@ func (c *Client) GetUserPrivacyWithBody(ctx context.Context, contentType string,
 // GDPR introduced [Article 15: Right of access by the data subject](https://gdpr-info.eu/art-15-gdpr/). This states that users have the right to request access to the data held on them. If you receive this request from your user, you may also need to forward the request to your vendors, such as Castle, so that the vendor can provide data related to this user as well.
 // This API endpoint is designed to be used for these User Data Access Requests.
 //
-// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://docs.castle.io/docs/gdpr-compliance#user-data-access-requests).
+// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://castle.io/docs/gdpr-compliance#user-data-access-requests).
 //
 // When calling this endpoint, Castle will compile records pertaining to the associated user. When the data compilation is completed, an email containing a data download link will be sent to the configured privacy email address.
 //
@@ -17867,7 +16302,7 @@ func (c *Client) DeleteUserPrivacyDeprecated(ctx context.Context, id string, req
 // GDPR introduced [Article 15: Right of access by the data subject](https://gdpr-info.eu/art-15-gdpr/). This states that users have the right to request access to the data held on them. If you receive this request from your user, you may also need to forward the request to your vendors, such as Castle, so that the vendor can provide data related to this user as well.
 // This API endpoint is designed to be used for these User Data Access Requests.
 //
-// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://docs.castle.io/docs/gdpr-compliance#user-data-access-requests).
+// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://castle.io/docs/gdpr-compliance#user-data-access-requests).
 //
 // When calling this endpoint, Castle will compile records pertaining to the associated user. When the data compilation is completed, an email containing a data download link will be sent to the configured privacy email address.
 //
@@ -17887,7 +16322,7 @@ func (c *Client) GetUserPrivacyDeprecated(ctx context.Context, id string, reqEdi
 
 // RiskWithBody Risk
 //
-// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://docs.castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 //
 // Takes any type of body and a specified content type.
 //
@@ -17906,7 +16341,7 @@ func (c *Client) RiskWithBody(ctx context.Context, contentType string, body io.R
 
 // Risk Risk
 //
-// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://docs.castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -19101,7 +17536,14 @@ type ClientWithResponsesInterface interface {
 
 	// GroupEventsWithBodyWithResponse Group Events
 	//
-	// Aggregate on events.
+	// Groups the events that match the filters and calculates one row of aggregates for each group. This is the equivalent of `GROUP BY` in SQL.
+	//
+	// - `group_by.fields` sets the groups, for example `device.fingerprint` or `ip.address`.
+	// - Each entry in `columns` needs a `field`, a `name` and a `func` (for example `$count`, `$max`, `$last`, `$top_k`).
+	// - Always add a `$range` filter on `created_at`, and filter on `type` and `status` to analyze one user action.
+	// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the functions that each field allows.
+	//
+	// Example: the devices that registered the most accounts in one week, with the highest Account Abuse Score and the most frequent signals of each device, is `{"filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}]}, "group_by": {"fields": [{"field": "device.fingerprint"}]}, "columns": [{"func": "$last", "name": "device", "field": "device.fingerprint"}, {"func": "$count", "name": "accounts", "field": "user.id", "options": {"distinct": true}}, {"func": "$max", "name": "max_abuse_score", "field": "scores.account_abuse.score"}, {"func": "$top_k", "name": "top_signals", "field": "triggered_signals", "options": {"size": 10}}], "sort": {"field": "user.id", "func": "$count", "options": {"distinct": true}, "order": "desc"}, "page": 1, "results_size": 50}`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19110,7 +17552,14 @@ type ClientWithResponsesInterface interface {
 
 	// GroupEventsWithResponse Group Events
 	//
-	// Aggregate on events.
+	// Groups the events that match the filters and calculates one row of aggregates for each group. This is the equivalent of `GROUP BY` in SQL.
+	//
+	// - `group_by.fields` sets the groups, for example `device.fingerprint` or `ip.address`.
+	// - Each entry in `columns` needs a `field`, a `name` and a `func` (for example `$count`, `$max`, `$last`, `$top_k`).
+	// - Always add a `$range` filter on `created_at`, and filter on `type` and `status` to analyze one user action.
+	// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the functions that each field allows.
+	//
+	// Example: the devices that registered the most accounts in one week, with the highest Account Abuse Score and the most frequent signals of each device, is `{"filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}]}, "group_by": {"fields": [{"field": "device.fingerprint"}]}, "columns": [{"func": "$last", "name": "device", "field": "device.fingerprint"}, {"func": "$count", "name": "accounts", "field": "user.id", "options": {"distinct": true}}, {"func": "$max", "name": "max_abuse_score", "field": "scores.account_abuse.score"}, {"func": "$top_k", "name": "top_signals", "field": "triggered_signals", "options": {"size": 10}}], "sort": {"field": "user.id", "func": "$count", "options": {"distinct": true}, "order": "desc"}, "page": 1, "results_size": 50}`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19119,7 +17568,22 @@ type ClientWithResponsesInterface interface {
 
 	// QueryEventsWithBodyWithResponse Search Events
 	//
-	// Search for events.
+	// Returns the events that match the filters, or the number of these events.
+	//
+	// - Write `filters` as a filter tree: an object with one key, `$and` or `$or`, whose array holds filters or other nodes.
+	// - Always add a `$range` filter on `created_at`.
+	// - Filter on `type` and `status` to analyze one user action, for example `$registration` with `$succeeded`. One user action can have more than one event.
+	// - Set `query_type` to `$count` to get only `total_count`. Example: the number of successful registrations with an Account Abuse Score above 0.9 is `{"query_type": "$count", "filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}, {"field": "scores.account_abuse.score", "op": "$range", "value": {"gt": 0.9}}]}}`.
+	// - The scores are `scores.account_abuse.score`, `scores.account_takeover.score` and `scores.bot.score`. Each score is from 0.0 to 1.0, and a higher value means a higher risk.
+	// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the field names and the operations of each field.
+	// - A score is null when Castle did not calculate it. Do not count a null score as a low score.
+	// - The signals of an event are in `triggered_signals`.
+	//
+	// Limits of the results:
+	//
+	// - Do not assume that most of the traffic is legitimate. In a signup attack, most of the registrations of a period can be abusive.
+	// - An event with a low score and no signals is not proof of a legitimate user. The share of events above a threshold is not the share of abuse. False positives and false negatives can move it in the two directions.
+	// - A signal is evidence, not a verdict. The same signal on many accounts of one device or one IP address is strong evidence.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19128,7 +17592,22 @@ type ClientWithResponsesInterface interface {
 
 	// QueryEventsWithResponse Search Events
 	//
-	// Search for events.
+	// Returns the events that match the filters, or the number of these events.
+	//
+	// - Write `filters` as a filter tree: an object with one key, `$and` or `$or`, whose array holds filters or other nodes.
+	// - Always add a `$range` filter on `created_at`.
+	// - Filter on `type` and `status` to analyze one user action, for example `$registration` with `$succeeded`. One user action can have more than one event.
+	// - Set `query_type` to `$count` to get only `total_count`. Example: the number of successful registrations with an Account Abuse Score above 0.9 is `{"query_type": "$count", "filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}, {"field": "scores.account_abuse.score", "op": "$range", "value": {"gt": 0.9}}]}}`.
+	// - The scores are `scores.account_abuse.score`, `scores.account_takeover.score` and `scores.bot.score`. Each score is from 0.0 to 1.0, and a higher value means a higher risk.
+	// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the field names and the operations of each field.
+	// - A score is null when Castle did not calculate it. Do not count a null score as a low score.
+	// - The signals of an event are in `triggered_signals`.
+	//
+	// Limits of the results:
+	//
+	// - Do not assume that most of the traffic is legitimate. In a signup attack, most of the registrations of a period can be abusive.
+	// - An event with a low score and no signals is not proof of a legitimate user. The share of events above a threshold is not the share of abuse. False positives and false negatives can move it in the two directions.
+	// - A signal is evidence, not a verdict. The same signal on many accounts of one device or one IP address is strong evidence.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19146,7 +17625,7 @@ type ClientWithResponsesInterface interface {
 
 	// FilterWithBodyWithResponse Filter
 	//
-	// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://docs.castle.io/docs/login-activity) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+	// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://castle.io/docs/login-activity) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 	//
 	// **At minimum the `User-Agent` key is required in the `headers` object.**
 	//
@@ -19157,7 +17636,7 @@ type ClientWithResponsesInterface interface {
 
 	// FilterWithResponse Filter
 	//
-	// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://docs.castle.io/docs/login-activity) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+	// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://castle.io/docs/login-activity) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 	//
 	// **At minimum the `User-Agent` key is required in the `headers` object.**
 	//
@@ -19414,7 +17893,7 @@ type ClientWithResponsesInterface interface {
 	// GDPR introduced [Article 15: Right of access by the data subject](https://gdpr-info.eu/art-15-gdpr/). This states that users have the right to request access to the data held on them. If you receive this request from your user, you may also need to forward the request to your vendors, such as Castle, so that the vendor can provide data related to this user as well.
 	// This API endpoint is designed to be used for these User Data Access Requests.
 	//
-	// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://docs.castle.io/docs/gdpr-compliance#user-data-access-requests).
+	// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://castle.io/docs/gdpr-compliance#user-data-access-requests).
 	//
 	// When calling this endpoint, Castle will compile records pertaining to the associated user. When the data compilation is completed, an email containing a data download link will be sent to the configured privacy email address.
 	//
@@ -19428,7 +17907,7 @@ type ClientWithResponsesInterface interface {
 	// GDPR introduced [Article 15: Right of access by the data subject](https://gdpr-info.eu/art-15-gdpr/). This states that users have the right to request access to the data held on them. If you receive this request from your user, you may also need to forward the request to your vendors, such as Castle, so that the vendor can provide data related to this user as well.
 	// This API endpoint is designed to be used for these User Data Access Requests.
 	//
-	// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://docs.castle.io/docs/gdpr-compliance#user-data-access-requests).
+	// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://castle.io/docs/gdpr-compliance#user-data-access-requests).
 	//
 	// When calling this endpoint, Castle will compile records pertaining to the associated user. When the data compilation is completed, an email containing a data download link will be sent to the configured privacy email address.
 	//
@@ -19454,7 +17933,7 @@ type ClientWithResponsesInterface interface {
 	// GDPR introduced [Article 15: Right of access by the data subject](https://gdpr-info.eu/art-15-gdpr/). This states that users have the right to request access to the data held on them. If you receive this request from your user, you may also need to forward the request to your vendors, such as Castle, so that the vendor can provide data related to this user as well.
 	// This API endpoint is designed to be used for these User Data Access Requests.
 	//
-	// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://docs.castle.io/docs/gdpr-compliance#user-data-access-requests).
+	// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://castle.io/docs/gdpr-compliance#user-data-access-requests).
 	//
 	// When calling this endpoint, Castle will compile records pertaining to the associated user. When the data compilation is completed, an email containing a data download link will be sent to the configured privacy email address.
 	//
@@ -19467,7 +17946,7 @@ type ClientWithResponsesInterface interface {
 
 	// RiskWithBodyWithResponse Risk
 	//
-	// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://docs.castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+	// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19476,7 +17955,7 @@ type ClientWithResponsesInterface interface {
 
 	// RiskWithResponse Risk
 	//
-	// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://docs.castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+	// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -20820,7 +19299,14 @@ func (r RiskResponse) ContentType() string {
 
 // GroupEventsWithBodyWithResponse Group Events
 //
-// Aggregate on events.
+// Groups the events that match the filters and calculates one row of aggregates for each group. This is the equivalent of `GROUP BY` in SQL.
+//
+// - `group_by.fields` sets the groups, for example `device.fingerprint` or `ip.address`.
+// - Each entry in `columns` needs a `field`, a `name` and a `func` (for example `$count`, `$max`, `$last`, `$top_k`).
+// - Always add a `$range` filter on `created_at`, and filter on `type` and `status` to analyze one user action.
+// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the functions that each field allows.
+//
+// Example: the devices that registered the most accounts in one week, with the highest Account Abuse Score and the most frequent signals of each device, is `{"filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}]}, "group_by": {"fields": [{"field": "device.fingerprint"}]}, "columns": [{"func": "$last", "name": "device", "field": "device.fingerprint"}, {"func": "$count", "name": "accounts", "field": "user.id", "options": {"distinct": true}}, {"func": "$max", "name": "max_abuse_score", "field": "scores.account_abuse.score"}, {"func": "$top_k", "name": "top_signals", "field": "triggered_signals", "options": {"size": 10}}], "sort": {"field": "user.id", "func": "$count", "options": {"distinct": true}, "order": "desc"}, "page": 1, "results_size": 50}`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20835,7 +19321,14 @@ func (c *ClientWithResponses) GroupEventsWithBodyWithResponse(ctx context.Contex
 
 // GroupEventsWithResponse Group Events
 //
-// Aggregate on events.
+// Groups the events that match the filters and calculates one row of aggregates for each group. This is the equivalent of `GROUP BY` in SQL.
+//
+// - `group_by.fields` sets the groups, for example `device.fingerprint` or `ip.address`.
+// - Each entry in `columns` needs a `field`, a `name` and a `func` (for example `$count`, `$max`, `$last`, `$top_k`).
+// - Always add a `$range` filter on `created_at`, and filter on `type` and `status` to analyze one user action.
+// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the functions that each field allows.
+//
+// Example: the devices that registered the most accounts in one week, with the highest Account Abuse Score and the most frequent signals of each device, is `{"filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}]}, "group_by": {"fields": [{"field": "device.fingerprint"}]}, "columns": [{"func": "$last", "name": "device", "field": "device.fingerprint"}, {"func": "$count", "name": "accounts", "field": "user.id", "options": {"distinct": true}}, {"func": "$max", "name": "max_abuse_score", "field": "scores.account_abuse.score"}, {"func": "$top_k", "name": "top_signals", "field": "triggered_signals", "options": {"size": 10}}], "sort": {"field": "user.id", "func": "$count", "options": {"distinct": true}, "order": "desc"}, "page": 1, "results_size": 50}`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20850,7 +19343,22 @@ func (c *ClientWithResponses) GroupEventsWithResponse(ctx context.Context, body 
 
 // QueryEventsWithBodyWithResponse Search Events
 //
-// Search for events.
+// Returns the events that match the filters, or the number of these events.
+//
+// - Write `filters` as a filter tree: an object with one key, `$and` or `$or`, whose array holds filters or other nodes.
+// - Always add a `$range` filter on `created_at`.
+// - Filter on `type` and `status` to analyze one user action, for example `$registration` with `$succeeded`. One user action can have more than one event.
+// - Set `query_type` to `$count` to get only `total_count`. Example: the number of successful registrations with an Account Abuse Score above 0.9 is `{"query_type": "$count", "filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}, {"field": "scores.account_abuse.score", "op": "$range", "value": {"gt": 0.9}}]}}`.
+// - The scores are `scores.account_abuse.score`, `scores.account_takeover.score` and `scores.bot.score`. Each score is from 0.0 to 1.0, and a higher value means a higher risk.
+// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the field names and the operations of each field.
+// - A score is null when Castle did not calculate it. Do not count a null score as a low score.
+// - The signals of an event are in `triggered_signals`.
+//
+// Limits of the results:
+//
+// - Do not assume that most of the traffic is legitimate. In a signup attack, most of the registrations of a period can be abusive.
+// - An event with a low score and no signals is not proof of a legitimate user. The share of events above a threshold is not the share of abuse. False positives and false negatives can move it in the two directions.
+// - A signal is evidence, not a verdict. The same signal on many accounts of one device or one IP address is strong evidence.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20865,7 +19373,22 @@ func (c *ClientWithResponses) QueryEventsWithBodyWithResponse(ctx context.Contex
 
 // QueryEventsWithResponse Search Events
 //
-// Search for events.
+// Returns the events that match the filters, or the number of these events.
+//
+// - Write `filters` as a filter tree: an object with one key, `$and` or `$or`, whose array holds filters or other nodes.
+// - Always add a `$range` filter on `created_at`.
+// - Filter on `type` and `status` to analyze one user action, for example `$registration` with `$succeeded`. One user action can have more than one event.
+// - Set `query_type` to `$count` to get only `total_count`. Example: the number of successful registrations with an Account Abuse Score above 0.9 is `{"query_type": "$count", "filters": {"$and": [{"field": "created_at", "op": "$range", "value": {"gteq": "2026-11-24 00:00:00", "lt": "2026-12-01 00:00:00"}}, {"field": "type", "op": "$eq", "value": "$registration"}, {"field": "status", "op": "$eq", "value": "$succeeded"}, {"field": "scores.account_abuse.score", "op": "$range", "value": {"gt": 0.9}}]}}`.
+// - The scores are `scores.account_abuse.score`, `scores.account_takeover.score` and `scores.bot.score`. Each score is from 0.0 to 1.0, and a higher value means a higher risk.
+// - Call [Get Events Schema](https://castle.io/docs/api-reference/geteventschema) for the field names and the operations of each field.
+// - A score is null when Castle did not calculate it. Do not count a null score as a low score.
+// - The signals of an event are in `triggered_signals`.
+//
+// Limits of the results:
+//
+// - Do not assume that most of the traffic is legitimate. In a signup attack, most of the registrations of a period can be abusive.
+// - An event with a low score and no signals is not proof of a legitimate user. The share of events above a threshold is not the share of abuse. False positives and false negatives can move it in the two directions.
+// - A signal is evidence, not a verdict. The same signal on many accounts of one device or one IP address is strong evidence.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -20895,7 +19418,7 @@ func (c *ClientWithResponses) GetEventSchemaWithResponse(ctx context.Context, re
 
 // FilterWithBodyWithResponse Filter
 //
-// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://docs.castle.io/docs/login-activity) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://castle.io/docs/login-activity) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 //
 // **At minimum the `User-Agent` key is required in the `headers` object.**
 //
@@ -20912,7 +19435,7 @@ func (c *ClientWithResponses) FilterWithBodyWithResponse(ctx context.Context, co
 
 // FilterWithResponse Filter
 //
-// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://docs.castle.io/docs/login-activity) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+// Used to block bots and bad traffic early in the request chain, typically at registration. Read more in the [Protecting the Login](https://castle.io/docs/login-activity) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 //
 // **At minimum the `User-Agent` key is required in the `headers` object.**
 //
@@ -21355,7 +19878,7 @@ func (c *ClientWithResponses) DeleteUserPrivacyWithResponse(ctx context.Context,
 // GDPR introduced [Article 15: Right of access by the data subject](https://gdpr-info.eu/art-15-gdpr/). This states that users have the right to request access to the data held on them. If you receive this request from your user, you may also need to forward the request to your vendors, such as Castle, so that the vendor can provide data related to this user as well.
 // This API endpoint is designed to be used for these User Data Access Requests.
 //
-// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://docs.castle.io/docs/gdpr-compliance#user-data-access-requests).
+// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://castle.io/docs/gdpr-compliance#user-data-access-requests).
 //
 // When calling this endpoint, Castle will compile records pertaining to the associated user. When the data compilation is completed, an email containing a data download link will be sent to the configured privacy email address.
 //
@@ -21375,7 +19898,7 @@ func (c *ClientWithResponses) GetUserPrivacyWithBodyWithResponse(ctx context.Con
 // GDPR introduced [Article 15: Right of access by the data subject](https://gdpr-info.eu/art-15-gdpr/). This states that users have the right to request access to the data held on them. If you receive this request from your user, you may also need to forward the request to your vendors, such as Castle, so that the vendor can provide data related to this user as well.
 // This API endpoint is designed to be used for these User Data Access Requests.
 //
-// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://docs.castle.io/docs/gdpr-compliance#user-data-access-requests).
+// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://castle.io/docs/gdpr-compliance#user-data-access-requests).
 //
 // When calling this endpoint, Castle will compile records pertaining to the associated user. When the data compilation is completed, an email containing a data download link will be sent to the configured privacy email address.
 //
@@ -21413,7 +19936,7 @@ func (c *ClientWithResponses) DeleteUserPrivacyDeprecatedWithResponse(ctx contex
 // GDPR introduced [Article 15: Right of access by the data subject](https://gdpr-info.eu/art-15-gdpr/). This states that users have the right to request access to the data held on them. If you receive this request from your user, you may also need to forward the request to your vendors, such as Castle, so that the vendor can provide data related to this user as well.
 // This API endpoint is designed to be used for these User Data Access Requests.
 //
-// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://docs.castle.io/docs/gdpr-compliance#user-data-access-requests).
+// ### **Important**: before you call this API you first need to [configure your company's privacy email](https://castle.io/docs/gdpr-compliance#user-data-access-requests).
 //
 // When calling this endpoint, Castle will compile records pertaining to the associated user. When the data compilation is completed, an email containing a data download link will be sent to the configured privacy email address.
 //
@@ -21432,7 +19955,7 @@ func (c *ClientWithResponses) GetUserPrivacyDeprecatedWithResponse(ctx context.C
 
 // RiskWithBodyWithResponse Risk
 //
-// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://docs.castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -21447,7 +19970,7 @@ func (c *ClientWithResponses) RiskWithBodyWithResponse(ctx context.Context, cont
 
 // RiskWithResponse Risk
 //
-// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://docs.castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://docs.castle.io/docs/events) for supported events.
+// Used to request a risk evaluation from Castle's API. The most obvious use of this is for login requests, where the API can indicate malicious and questionable circumstances. Read more in the [Prevent Account Takeovers](https://castle.io/docs/automate-account-recovery) section. See the [List of Recognized Events](https://castle.io/docs/events) for supported events.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

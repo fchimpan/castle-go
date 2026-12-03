@@ -11,6 +11,27 @@ import (
 	"github.com/oapi-codegen/nullable"
 )
 
+func TestEventSignals(t *testing.T) {
+	t.Parallel()
+	var event api.Event
+	data := []byte(`{
+		"signals": {"bot_behavior": {"triggered": 1}, "new_device": {"triggered": 0}},
+		"triggered_signals": ["bot_behavior", "custom_signal_id"]
+	}`)
+	if err := json.Unmarshal(data, &event); err != nil {
+		t.Fatal(err)
+	}
+	bot := event.Signals["bot_behavior"].Triggered
+	device := event.Signals["new_device"].Triggered
+	if bot == nil || *bot != 1 || device == nil || *device != 0 {
+		t.Fatalf("unexpected signal flags: %+v", event.Signals)
+	}
+	want := []string{"bot_behavior", "custom_signal_id"}
+	if event.TriggeredSignals == nil || !reflect.DeepEqual(*event.TriggeredSignals, want) {
+		t.Fatalf("unexpected triggered signals: %v", event.TriggeredSignals)
+	}
+}
+
 func TestRiskDiscriminators(t *testing.T) {
 	t.Parallel()
 	cases := []struct {
