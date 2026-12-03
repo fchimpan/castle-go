@@ -1,0 +1,98 @@
+name: OpenAPI freshness
+
+on:
+  schedule:
+    - cron: '17 0 * * 1' # Monday at 09:17 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: castle-openapi-update
+
+jobs:
+  check:
+    name: Check upstream schema
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      UPDATE_BRANCH: codex/update-castle-openapi
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download Castle's OpenAPI definition
+        shell: bash
+        run: |
+          url=$(jq -er '.url' api/source.json)
+          curl --fail --silent --show-error --location --proto '=https' \
+            --retry 2 --connect-timeout 10 --max-time 30 \
+            --output "$RUNNER_TEMP/castle-openapi.json" "$url"
+      - name: Stage an updated snapshot when the schema changes
+        id: snapshot
+        shell: bash
+        run: |
+          upstream="$RUNNER_TEMP/castle-openapi.json"
+          jq -S . api/openapi.json > "$RUNNER_TEMP/openapi-snapshot.json"
+          jq -esS 'select(length == 1) | .[0] | select(type == "object" and (.openapi | type == "string") and (.paths | type == "object"))' \
+            "$upstream" > "$RUNNER_TEMP/openapi-upstream.json"
+          if cmp -s "$RUNNER_TEMP/openapi-snapshot.json" "$RUNNER_TEMP/openapi-upstream.json"; then
+            echo 'The Castle OpenAPI snapshot is current.'
+            exit 0
+          fi
+
+          checksum=$(sha256sum "$upstream" | cut -d ' ' -f 1)
+          retrieved=$(date -u +%F)
+          if previous=$(git show "refs/remotes/origin/$UPDATE_BRANCH:api/source.json" 2>/dev/null) &&
+             [[ $(jq -r '.sha256' <<< "$previous") == "$checksum" ]]; then
+            retrieved=$(jq -er '.retrieved' <<< "$previous")
+          fi
+          jq --arg checksum "$checksum" --arg retrieved "$retrieved" \
+            '.sha256 = $checksum | .retrieved = $retrieved' api/source.json > "$RUNNER_TEMP/castle-source.json"
+          mv "$RUNNER_TEMP/castle-source.json" api/source.json
+          cp "$upstream" api/openapi.json
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: steps.snapshot.outputs.changed == 'true'
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: |
+            go.sum
+            internal/tools/go.sum
+      - name: Regenerate the SDK
+        id: generate
+        if: steps.snapshot.outputs.changed == 'true'
+        shell: bash
+        run: |
+          if go generate ./...; then
+            echo 'draft=false' >> "$GITHUB_OUTPUT"
+            echo 'status=SDK code regenerated successfully.' >> "$GITHUB_OUTPUT"
+          else
+            git restore -- api/client.gen.go endpoints.gen.go
+            echo '::warning::SDK regeneration failed. See this step log and review schema preparation before merging.'
+            echo 'draft=always-true' >> "$GITHUB_OUTPUT"
+            echo 'status=SDK regeneration failed. See the workflow run and update schema preparation before merging.' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Create or update the schema pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          branch: ${{ env.UPDATE_BRANCH }}
+          commit-message: Update Castle OpenAPI snapshot
+          title: Update Castle OpenAPI snapshot
+          body: |
+            Update the snapshot from [Castle's official OpenAPI definition](https://reference.castle.io/v1/api.json).
+
+            ${{ steps.generate.outputs.status }}
+
+            [Workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+          draft: ${{ steps.generate.outputs.draft || 'false' }}
+          delete-branch: true
+          add-paths: |
+            api/openapi.json
+            api/source.json
+            api/client.gen.go
+            endpoints.gen.go
