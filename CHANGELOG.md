@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- Regenerate the SDK from Castle's updated OpenAPI definition. `api.Event.Signals`
+  now maps signal names to entries with a `Triggered` flag. Read
+  `TriggeredSignals` for the list of triggered signal names and custom signal IDs.
+- Use `Event.Scores.AccountAbuse` for the account abuse score. Castle deprecated
+  `Event.Risk` and removed the account sharing, multi-accounting, spoofed device,
+  spoofed location, and unified fields from event scores.
+- The upstream schema removed unused aggregation and metadata models, including
+  `api.AggregationRequest`, `api.FormulaRequest`, and `api.Metadata`. SDK endpoint
+  methods are unchanged.
+
 ## v0.1.0
 
 - Add `VerifyWebhookSignature` and `ErrWebhookVerification` for Castle webhook
